@@ -19,8 +19,8 @@ Framework-Ticket #30388 (Auftritt der geladenen Seite, CC bhu), Skizze `.superpo
 |---|---|---|---|
 | !2228 | #30234 Spaltenwahl | master | Build 1725 grün (23.11., Bernhard hat master gemergt), bhu-Anfrage vom 10.11. — **zuerst** |
 | !2229 | #30235 Kopf über die Freeze-Linie | !2228 | Basis gemergt (e968499fa8), gepusht 24.11., bhu angefragt |
-| !2230 | #30233 Ansicht je Person | !2229 | Review bhu 18.11. umgesetzt, gepusht 24.11. (206fc4a937), PR-/Trac-Text nachgezogen, bhu angefragt |
-| — | #30506 Menüschalter „Tabellen“ | — | PR !2491 geschlossen 24.11. (Kette zu tief), Branch bleibt (7705f70bd2); **neu gegen master öffnen, wenn !2230 gemergt ist**, dann erst Docker-Durchklicken und bhu |
+| !2230 | #30233 Ansicht je Person | master | bhu 24.11. irritiert (master hat noch „Ansicht ›“); 25.11. auf Docker geprüft, Kommentar mit Verweis auf !2515, bhu neu angefragt |
+| !2515 | #30506 Menüschalter „Tabellen“ | !2230 | neu 25.11. (Merge 30233 → a7358bb8cb, Konflikt Menüeintrag `toggle` × `tooltip` aufgelöst), Gates grün, lokal sichtgeprüft (8095); kein `jenkins`, solange Basis CWS |
 | — | #30232 Filter-Popover | — | Draft !2231 geschlossen 24.11. (Kette zu tief), Branch bleibt; Umbau auf Bernhards Filtermodell (!2413), dann neuer PR von master |
 | !2458 | #30502 `radius-mark` | master | bhu + `jenkins` angefragt 23.11., mit Vorschau |
 | !2461 | #30507 Tabelle ohne Schatten | master | offen, Merge mit master konfliktfrei (24.11.) |
