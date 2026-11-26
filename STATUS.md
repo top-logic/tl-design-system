@@ -82,8 +82,11 @@ Stands nachziehen. Quellen: Spec §4 und „Abnahme“, `skalen.md` „Welle 4�
   Migration inkl. Modelldaten, danach Ratsche. Das Set ist die Basis für alle Icons, auch
   `tl-icon`-Font und PNG-Icons (20.11.). Schnitt entschieden (Bild-Erhebung in
   `docs/migration/`): tote Dateien vorgemerkt in #30478,
-  !2442 geschlossen (23.11., bhu: Quellen der Legacy-Icons): die 210 Dateien sind nur vorgemerkt, Prüfung nach Abschalten der Legacy-Oberfläche (`bild-erhebung.md` §2); Font und Spinner-GIFs fallen. Strichstärke 2 px (20.11.). Offen: 124 unsichere
-  Dateien, Startliste.
+  !2442 geschlossen (23.11., bhu: Quellen der Legacy-Icons): die 210 Dateien sind nur vorgemerkt, Prüfung nach Abschalten der Legacy-Oberfläche (`bild-erhebung.md` §2); Font und Spinner-GIFs fallen. Strichstärke 2 px (20.11.). **Weg (26.11.), nur React:** Schritt 1 stellt jeden Verweis
+  auf `tl:`-Namen um (Modelldaten einmal migriert; der Server löst die Namen über eine Tabelle zum alten Bild auf),
+  Schritt 2 lässt React das Sprite zeichnen, die Tabelle fällt mit Classic. Im Code geprüft: Die Auflösung liegt auf dem
+  Server, für `tl:` braucht `ThemeImage` einen neuen Zweig, und rund 70 Icons legt React selbst fest. Kein FA-Zwischenschritt.
+  Offen: Zählung „was kommt in React an“, 124 unsichere Dateien, Startliste.
 * Kunden-Typografie, wenn ein Kunde die Schrift tauscht: offen sind die Metrik-Normalisierung im `@font-face`, der Rückfall
   ohne `tnum` und die Prüfung eines Kundenthemes (Schrift, Schnitte, `tnum`, Zeichensatz). Dringend erst mit dem ersten Kunden.
 
