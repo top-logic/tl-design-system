@@ -3478,3 +3478,27 @@ Linien gespeichert, aber nicht einstellbar.
 
 **Folge:** Auf klassischen Seiten (tl-chat-classic) gibt es dieses Benutzermenü nicht; dort gelten die gespeicherten
 Werte, umgestellt wird in der React-Oberfläche.
+
+### Das Benutzermenü zeigt Wahlgruppen als Zeile mit Wert (30.11., U88)
+
+**Anlass:** Docker-Prüfung von !2515: Bei 812 px Fensterhöhe erreicht man die Gruppe „Tabellen“ nur durch Scrollen im
+Menü. Sprache, Theme, Dichte und Tabellen stehen als vier Gruppen untereinander (zehn der rund 22 Zeilen), jede neue
+Einstellung über `<command-sources>` macht das Menü länger. Hendrik: „das Menü muss generell intelligenter gestaltet
+werden.“
+
+**Entschieden (Hendrik):**
+
+- **Eine Wahlgruppe ist eine Zeile mit ihrem Wert:** „Sprache   Deutsch ›“, „Theme   System ›“. Dahinter öffnet im
+  selben Menü eine Seite mit Rückweg (‹ Titel), darauf die Einträge der Gruppe wie bisher (Alternative in Kraft,
+  Schalter). Das ist der Menüeintrag mit Weg (`tl-menu__item--nav`, `__value`, `__chevron`), der am 23.11. mangels
+  Nutzer fiel, keine neue Menüform.
+- **Dichte und Tabellen teilen sich eine Zeile „Darstellung ›“**; ihre Seite trägt die Gruppen „Dichte“ und
+  „Tabellen“. Das Menü hat dann rund 12 Zeilen und wächst nicht mehr mit jeder Einstellung.
+
+**Verworfen:** Segmente für Theme und Dichte im Menü (neue Menüform, Absprache 03.11.; fünf Themes passen nur als
+Icons in eine Reihe); die Wahlgruppen als Reiter „Darstellung“ im Dialog „Einstellungen“ (drei Schritte für einen
+Themewechsel).
+
+**Offen für die Spec:** was die Zeile „Darstellung“ als Wert zeigt; ob eine Gruppe mit nur zwei Alternativen eine
+eigene Seite braucht; Tastatur (→ öffnet, ← und Escape führen zurück) und Fokus nach dem Rückweg. **Schnitt:** eigener
+PR, auf Docker durchgetestet, nach !2515.
