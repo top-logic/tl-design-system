@@ -253,3 +253,53 @@ Gate mit `-DskipTests=false`.
 „Darstellung“ umschreiben.
 
 **Nicht Teil davon**: Spiegelung für Schreibrichtung rechts-nach-links (wird im Paket bisher nirgends behandelt).
+
+## Nachtrag nach der Sichtprüfung (30.11., Hendrik) — Aufgaben 8–10
+
+Stand: `local/u88_user_menu_pages` @ HEAD in `tl8-wt-u88` (Aufgaben 1–6 fertig). Entscheidung `skalen.md` 30.11.
+„Nachgezogen“, Spec-Tabelle „Verhalten“ (Zeilen mit „Nachtrag 30.11.“).
+
+### 8. Eine Wahl auf einer Seite lässt das Menü offen (Server, Client)
+
+- Regel: ein `ITEM` mit `page != null` **oder** `toggle` lässt das Menü offen; jeder andere Eintrag schließt wie heute.
+  Damit gilt für Alternativen auf einer Seite derselbe Weg wie für Schalter.
+- `ReactMenuControl.handleSelectItem`: `close()` nur, wenn weder `entry.toggle()` noch `entry.page() != null`.
+- `ContextMenuOpener.handleSelect`: dieselbe Regel statt nur `cmd.isToggle()`; dafür beim Zusammensetzen je ID merken,
+  ob der Eintrag auf einer Seite steht (z. B. `Set<String>` der IDs mit Seite in `Assembly`), nicht aus dem Befehl
+  raten. Nach dem Ausführen neu zusammensetzen und `update` wie beim Schalter (Wert der Wahlzeile zieht nach).
+- Befehle, deren Wirkung die Seite neu lädt (Sprache): das Menü verschwindet mit dem Neuladen; nichts Besonderes tun,
+  aber im Test prüfen, dass `update` nach einem Befehl ohne offenes Menü (Renderer schon geschlossen) nichts wirft.
+- Client: nach `update` bleibt die Seite stehen (schon so) und der Fokus auf dem gewählten Eintrag (per ID
+  wiederfinden, falls React das Element ersetzt).
+- Tests: `TestContextMenuOpener` (Alternative auf Seite: kein `hide`, `update` mit neuem `active` und neuem Wert
+  der Wahlzeile; Befehl der ersten Ebene: `hide` wie bisher), `TestReactMenuControl` (Alternative auf Seite: `open`
+  bleibt `true`), Vitest (Fokus bleibt auf dem gewählten Eintrag nach `update`). Vertrag `menu.contract.md` und
+  `tl-docs` (`app-shell.md`) nachziehen: „eine Wahl auf einer Seite lässt das Menü offen“.
+
+### 9. Ein zweiter Klick auf den Auslöser schließt (Client)
+
+- Befund 30.11.: offenes Benutzermenü, Klick auf den Avatar → Menü bleibt offen (`aria-expanded="true"`): das
+  `pointerdown` außerhalb schließt (`useCloseOnOutsidePress`), der folgende Klick des Auslösers öffnet über
+  `MenuRegionControl.CMD_OPEN_MENU` neu.
+- Lösung über den bestehenden Mechanismus, kein neuer: der Client des Auslösers (das Element, das `openMenu` sendet —
+  finden über `CMD_OPEN_MENU`/`"openMenu"` in `react-src`) fragt `pressClosedSurface()` (`bridge/outside-press.ts`)
+  und sendet nichts, wenn die Geste das Menü schon geschlossen hat; oder er nutzt `usePopupTrigger`
+  (`bridge/popup-trigger.ts`), wenn das ohne Umbau passt. Plan-Review entscheidet anhand des Codes, welcher der beiden
+  Wege der vorgesehene ist.
+- Gilt für jeden Menü-Auslöser mit `data-tl-trigger="click"` (Benutzermenü, Entwicklung, …), nicht nur den Avatar.
+- Test: Vitest (offen → Klick auf Auslöser → `close` gesendet bzw. kein `openMenu`, Menü zu).
+
+### 10. Fokus auf die Alternative in Kraft; Platz des Icons vor der Wahlzeile (Client, Paket)
+
+- Fokus beim Öffnen einer Seite: der Eintrag der Seite mit `active && !toggle`, sonst der erste wählbare.
+- Platz des Icons: trägt ein Eintrag der ersten Ebene ein Icon, rendert jede Wahlzeile vorn einen leeren
+  Icon-Platz (`<span class="tl-menu__icon tl-icon-sm" aria-hidden="true"></span>`) — Breite aus `tl-icon-sm`,
+  kein Wert im CSS. Plan-Review prüft, ob `tl-icon-sm` an einem leeren `span` die Breite setzt (sonst kleine Regel im
+  Paket, z. B. `.tl-menu__item--nav .tl-menu__icon:empty`, gegen `lint-css`). Specimen zeigt die erste Ebene mit
+  Icons und Wahlzeilen fluchtend; DOM-Gate `menu-dom.test.mjs`: Label der Wahlzeile beginnt bündig mit dem Label
+  eines Eintrags mit Icon (± 0,5 px).
+- MUI-Adapter: Fokusregel und Platz (über `ListItemIcon` leer) gleich.
+
+**Gates wie Aufgaben 1–6**, dazu Abnahme in der lokalen Demo: Theme „Hell“ wählen → Menü bleibt offen, Seite
+„Theme“ zeigt „Hell“ in Kraft, zurück → Zeile zeigt „Hell“; Klick auf Avatar schließt; Klick daneben schließt;
+Escape wie gehabt; „Abmelden“/„Einstellungen“ schließen.

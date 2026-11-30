@@ -40,7 +40,7 @@ Darstellung        Normal   ›
 
 Die drei Wahlzeilen stehen ohne Überschrift in einem eigenen Abschnitt. Der Wert ist die Beschriftung der Alternative
 in Kraft, leise (`text-secondary`), am Zeilenende vor dem Chevron; die Beschriftung gibt nach (Ellipse), Wert und
-Chevron nicht. Kein Icon vor der Wahlzeile (Regel 19./20.11.: „Befehle tragen ein Icon, Einstellungen nicht“).
+Chevron nicht. Kein Icon vor der Wahlzeile (Regel 19./20.11.: „Befehle tragen ein Icon, Einstellungen nicht“); trägt die erste Ebene Icons, hält die Wahlzeile vorn deren Platz frei, damit alle Beschriftungen fluchten (Nachtrag 30.11.).
 
 Seite hinter einer Wahlzeile, im selben Menü an derselben Stelle:
 
@@ -68,11 +68,13 @@ Tabellen
 
 | Handlung | Wirkung |
 |---|---|
-| Klick, Enter, Leertaste oder → auf einer Wahlzeile | Seite öffnet, Fokus auf dem ersten wählbaren Eintrag der Seite |
+| Klick, Enter, Leertaste oder → auf einer Wahlzeile | Seite öffnet, Fokus auf der Alternative in Kraft, sonst auf dem ersten wählbaren Eintrag der Seite (Nachtrag 30.11.) |
 | Klick oder Enter auf „‹ Titel“, ← auf der Seite | zurück zur ersten Ebene, Fokus auf der Wahlzeile, von der man kam |
 | Escape auf der Seite | zurück zur ersten Ebene (wie ein Untermenü nach WAI-ARIA), Fokus auf der Wahlzeile |
 | Escape auf der ersten Ebene | Menü schließt, Fokus auf den Auslöser (wie heute) |
-| Alternative wählen (Sprache, Theme, Dichte) | wirkt, Menü schließt (wie heute) |
+| Alternative auf einer Seite wählen (Sprache, Theme, Dichte) | wirkt, **Menü bleibt offen** auf der Seite, die Alternative zeigt sich in Kraft (Nachtrag 30.11.) |
+| Befehl der ersten Ebene wählen (Abmelden, Einstellungen, …) | wirkt, Menü schließt (wie heute) |
+| Klick auf den Auslöser (Avatar) bei offenem Menü | Menü schließt (Nachtrag 30.11.; heute öffnet es sofort wieder) |
 | Schalter umlegen (Zebra, Linien) | wirkt sofort, **Menü bleibt offen** auf der Seite, der Schalter zeigt den neuen Stand |
 | Klick außerhalb | Menü schließt (wie heute) |
 | Menü neu öffnen | immer auf der ersten Ebene |
