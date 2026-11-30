@@ -49,6 +49,7 @@ Seite hinter einer Wahlzeile, im selben Menü an derselben Stelle:
 ──────────────
 Dichte
   Normal                 (in Kraft: stark)
+──────────────
   Kompakt
 Tabellen
   Zebrastreifen     [ ○]
@@ -58,8 +59,8 @@ Tabellen
 - Die Kopfzeile „‹ Titel“ ist ein Eintrag (Rückweg), darunter ein Trenner, dann die Gruppen der Seite mit ihren
   Überschriften und Einträgen wie heute (Alternative in Kraft mit `aria-current`, Schalter als `menuitemcheckbox`).
 - Eine Seite mit nur einer Gruppe (Sprache, Theme) zeigt keine eigene Überschrift; der Titel nennt sie schon.
-- Das Menü behält beim Blättern seine Breite (die breitere der beiden Ebenen, beim Öffnen gemessen); die Höhe folgt
-  dem Inhalt. Es bleibt am Auslöser verankert.
+- Das Menü behält beim Blättern seine Breite: es wird nie schmaler, nur breiter, wenn eine Seite mehr Platz braucht
+  (gemessen bei jedem Wechsel); die Höhe folgt dem Inhalt. Keine Maximalbreite. Es bleibt am Auslöser verankert.
 - Übergang: kurzes seitliches Schieben über `duration`/`easing`-Tokens, unter `prefers-reduced-motion` ohne Bewegung
   (wie jede Bewegung des Pakets, CSS-only).
 
@@ -103,6 +104,7 @@ In `<command-sources>` kommt ein Element `<page>`, das selbst Quellen enthält. 
   hat keiner Kraft (nur Schalter), steht kein Wert da.
 - Eine Seite, deren Quellen nichts beitragen (eine Sprache, ein Theme), fällt samt Zeile weg — dieselbe Regel wie
   für Gruppen heute.
+- Keine Seite in einer Seite; mehrere Quellen ohne `label` sind ein Konfigurationsfehler.
 - Quellen außerhalb einer `<page>` bleiben, was sie heute sind (Überschrift und Einträge in der ersten Ebene); ein
   Overlay eines Moduls kann eine Quelle direkt oder als Seite beitragen.
 

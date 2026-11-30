@@ -188,3 +188,68 @@ Artikel, der das Benutzermenü und `<command-sources>` beschreibt (`view-layer/a
 - `{@link}` statt `{@code}` für Symbole; in `.proto` `{@link #feld}`.
 - Lokal immer `mvn clean install` (Memory „Lokale Builds immer clean“), JDK 21.
 - Alte Paketkopie im `target` der Demo (Memory „Alte Paket-Kopie im target“).
+
+## Korrekturen nach dem Plan-Review (30.11., Opus) — gelten vor dem Text der Aufgaben
+
+**Aufgabe 1**
+- 1.1: Die erzeugten Dateien gehören in den Commit: `MenuState.java`, `impl/MenuState_Impl.java`,
+  `react-src/state/control-state.ts` (Vorbild `afabcdb0cb`). Konstanten: `MenuState.Entry.PAGE__PROP`, `VALUE__PROP`.
+- 1.3: `MenuPage` ist eine `final class` mit Feld `_label`, ohne `equals`/`hashCode` (Identität), kein Record.
+- 1.5: Seite in Seite gibt es nicht (Konfiguration: `<page>` in `<page>` → Konfigurationsfehler in Aufgabe 2).
+  Zwischen den Gruppen einer Seite: Trenner und Überschrift wie heute.
+- 1.6: `ReactMenuControl.handleSelectItem` lehnt eine ID ab, die zu keinem `ITEM` gehört (auch `"page:n"`), mit
+  derselben Ausnahme wie ein nicht ausführbarer Eintrag, **bevor** es schließt. Liefert das erneute `assemble` nach
+  einem Schalter `null`, schließt der Opener wie bei einer Alternative (kein NPE).
+- 1.7: Tests je Modul getrennt laufen lassen (oder `-Dsurefire.failIfNoSpecifiedTests=false`). Zusätzlich: eine
+  `selectItem`-Anfrage mit Seiten-ID wird abgelehnt, das Menü bleibt offen.
+
+**Aufgabe 2**
+- 2.1 Annotationen (Vorbild `GenericViewCommand.java:56-74`, `CommandGroup` in `AbstractMenuElement.java:166-172`):
+  `@InApp` an der Klasse; `Config` mit `@TagName("page")`, `@ClassDefault(PageCommandSource.class)`; Getter
+  `@Name("sources") @DefaultContainer @EntryTag("command-source") @Options(fun = AllInAppImplementations.class)
+  @TreeProperty List<PolymorphicConfiguration<? extends ViewCommandSource>> getSources()`.
+- 2.1 Titel: eigenes Label, sonst das der **einzigen** Quelle; mehrere Quellen ohne Label → Konfigurationsfehler
+  beim Instanziieren (ebenso eine `PageCommandSource` unter den Quellen einer Seite).
+- 2.6 Test über `region.executeCommand(MenuRegionControl.CMD_OPEN_MENU, Map.of())` mit aufzeichnendem Renderer;
+  Setup mit `ModuleTestSetup.setupModule(...)` wie `TestTableViewCommands.java:86-90`.
+
+**Aufgabe 3**
+- `test/tabellenmenues.test.mjs:247-252` („Menü: kein Eintrag mit Weg mehr“) samt Kommentar durch den positiven
+  Test ersetzen (Regel, Vertrag und Specimen kennen `--nav`, `__value`, `__chevron`, `--back`).
+- Keine eigenen `@keyframes`: das Menü liest die bestehenden `tl-slide-in-forward`/`tl-slide-in-backward`
+  (`slide.css:6-24`); Zustandswort `backward` wie `tile-stack.css:32-37`, `wizard.css:55-63`; `tl-menu` in
+  `slide.contract.md` als Leser eintragen. Nur die ankommende Ebene wird animiert (keine Kopie der gehenden im DOM).
+- Trenner auf der Seite: Selektor `menu.css:95-98` um `.tl-menu__page > .tl-divider` und
+  `.tl-menu__page > .tl-menu__separator` ergänzen.
+- `tools/lint-css.mjs:202-203`: `'tl-menu__item': new Set(['danger', 'check', 'nav', 'back'])`.
+- Vertrag nennt jedes gelesene Token (`contracts.test.mjs:29-42`): `--tl-icon-secondary`, `--tl-text-secondary`,
+  die Dauer und das Easing aus `slide.css`.
+- Zwischen Label- und Wert-`span` ein Leerzeichen im Markup (zugänglicher Name „Theme System“, nicht „ThemeSystem“).
+- DOM-Gate Ellipse: das Specimen setzt eine schmale Hülle über **seinen eigenen `<style>`-Block** (kein Inline-Style,
+  `test/lib/component.mjs:35-36`); das Benutzermenü selbst bekommt keine Maximalbreite. Das Gate prüft außerdem, dass
+  beim Seitenwechsel keine waagrechte Scrollleiste entsteht.
+
+**Aufgabe 4**
+- `bridge/menu.tsx`: `Menu` bekommt `style` (zusammengeführt mit dem Stil der Oberfläche), `onKeyDown` (läuft vor dem
+  Roving; behandelt es die Taste, `preventDefault`) und `layoutKey` (an `usePopupSurface`, `popup-surface.ts:9-10,
+  76-80`; die Seiten-ID, damit die Platzierung nach dem Wechsel neu rechnet). `MenuItem` bekommt `leading`
+  (Element vor dem Label, für den Rückweg) und `labelClassName` (für `tl-type-body-strong` am Titel; kein
+  `font-weight` im CSS).
+- Chevrons: Wahlzeile `trailing` = Wert-`span` + `ThemeIcon` mit `ICON_NEXT` und `className="tl-menu__chevron tl-icon-sm"`;
+  Rückweg `leading` = `ICON_PREVIOUS` mit derselben Klasse (`icons.ts:132,135`). Altes Markup als Vorlage:
+  `git show 1da95015cd^:com.top_logic.layout.react/react-src/controls/table/TableViewOptions.tsx` Zeilen 428-433.
+- Escape: `preventDefault` reicht (`keyboard-dispatcher.ts:205-209, 278`, Vorbild `useEscapeClose`), kein
+  `stopPropagation` nötig.
+- Animation über `useKeyedTransition({…, state: true})` (`transition.ts:279`, Vorbild `TLWizard.tsx:92-97`).
+- Breite: bei jedem Ebenenwechsel `minWidth = max(bisher, gemessen)`; beim Schließen zurücksetzen. Zugänglicher
+  Name des Rückwegs = Titel (der Chevron ist `aria-hidden`).
+- Gate: Vitest läuft nur mit `-DskipTests=false` (`com.top_logic.layout.react/pom.xml:121-139`):
+  `mvn -B clean install -DskipTests=false -pl com.top_logic.layout.react` oder Vitest direkt.
+
+**Aufgabe 5**: Seiten-Handler vor `useEscapeClose` (`MuiMenuAdapter.tsx:166, 202`), `firstItemId` (`:190`) je Ebene.
+Gate mit `-DskipTests=false`.
+
+**Aufgabe 6**: zusätzlich `view-layer/tables.md:118` („lists it after `<density-commands/>`“) auf die Seite
+„Darstellung“ umschreiben.
+
+**Nicht Teil davon**: Spiegelung für Schreibrichtung rechts-nach-links (wird im Paket bisher nirgends behandelt).
