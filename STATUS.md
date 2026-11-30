@@ -19,8 +19,7 @@ Framework-Ticket #30388 (Auftritt der geladenen Seite, CC bhu), Skizze `.superpo
 |---|---|---|---|
 | !2228 | #30234 Spaltenwahl | master | Build 1725 grün (23.11., Bernhard hat master gemergt), bhu-Anfrage vom 10.11. — **zuerst** |
 | !2229 | #30235 Kopf über die Freeze-Linie | !2228 | Basis gemergt (e968499fa8), gepusht 24.11., bhu angefragt |
-| !2230 | #30233 Ansicht je Person | master | bhu 24.11. irritiert (master hat noch „Ansicht ›“); 25.11. auf Docker geprüft, Kommentar mit Verweis auf !2515, bhu neu angefragt |
-| !2515 | #30506 Menüschalter „Tabellen“ | !2230 | neu 25.11. (Merge 30233 → a7358bb8cb, Konflikt Menüeintrag `toggle` × `tooltip` aufgelöst), Gates grün, lokal sichtgeprüft (8095); kein `jenkins`, solange Basis CWS |
+| !2515 | #30506 Menüschalter „Tabellen“ | master | !2230 gemergt, Bernhard hat master nachgezogen (cc077d3579, Konflikt `isToggle()` nur JavaDoc); Build 1886 grün; 30.11. auf Docker (docker:8004, Deploy 1904) geprüft: beide Schalter per Maus und Tastatur, ohne Reload in allen Tabellen, bleibt nach Reload, hell/dunkel; bhu angefragt 27.11.; Merge mit master (55 Commits voraus) konfliktfrei |
 | — | #30232 Filter-Popover | — | Draft !2231 geschlossen 24.11. (Kette zu tief), Branch bleibt; Umbau auf Bernhards Filtermodell (!2413), dann neuer PR von master |
 | !2458 | #30502 `radius-mark` | master | bhu + `jenkins` angefragt 23.11., mit Vorschau |
 | !2461 | #30507 Tabelle ohne Schatten | master | offen, Merge mit master konfliktfrei (24.11.) |
