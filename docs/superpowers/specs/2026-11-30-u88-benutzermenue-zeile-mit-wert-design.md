@@ -108,8 +108,9 @@ In `<command-sources>` kommt ein Element `<page>`, das selbst Quellen enthält. 
 
 ## Draht (`state.proto`, `MenuState`)
 
-- `EntryType` bekommt `page`: ein Eintrag, der eine Seite öffnet. Er trägt `label` (Titel), `value` (Wert, neu,
-  optional) und `entries` (neu, die Einträge der Seite: Überschriften, Trenner, Einträge — keine weitere Seite).
+- `EntryType` bekommt `page`: ein Eintrag, der eine Seite öffnet. Er trägt `id`, `label` (Titel) und `value` (Wert,
+  neu, optional). Die Liste bleibt flach: Überschriften, Trenner und Einträge der Seite folgen ihm und tragen im
+  neuen Feld `page` seine `id` (Plan 30.11.: keine rekursive Nachricht in `state.proto`). Keine Seite in einer Seite.
 - Die IDs der Einträge auf einer Seite bleiben `"<contributionIndex>:<commandName>"`; die Auswahl läuft unverändert
   über `ContextMenuOpener`. Eine Seite selbst hat keine ID auf dem Draht, die der Server bedient; Blättern ist
   Client-Sache.

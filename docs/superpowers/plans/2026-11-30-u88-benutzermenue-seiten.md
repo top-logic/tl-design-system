@@ -1,0 +1,190 @@
+# Plan U88: Seiten im Benutzermenü
+
+Spec: `docs/superpowers/specs/2026-11-30-u88-benutzermenue-zeile-mit-wert-design.md`. Entscheidung: `docs/skalen.md`
+30.11. Ticket: keines bis zur Abnahme (Hendrik); Commits `Ticket #TBD-U88: …` (englisch), vor dem Push umgeschrieben.
+
+## Abweichung von der Spec (Orchestrator, 30.11.)
+
+**Flache Liste statt `entries` am Eintrag.** `state.proto` kennt bisher keine rekursive Nachricht; ob msgbuf
+`repeated Entry entries` in `Entry` erzeugt, ist ungeprüft. Darum bleibt `MenuState.items` flach:
+
+- `EntryType` bekommt `PAGE` (`@Name("page")`): eine Wahlzeile mit `id` (`"page:<n>"`), `label` (Titel) und `value`.
+- `Entry` bekommt `string page` (die `id` der Seite, zu der Überschrift, Trenner oder Eintrag gehört; fehlt er: erste
+  Ebene) und `string value` (nur an `PAGE`).
+- Die Einträge einer Seite folgen in `items` direkt ihrer Wahlzeile. Die Seiten-ID geht nie an den Server zurück.
+
+Alles andere wie in der Spec.
+
+## Ausgangslage
+
+- Engine-Basis: `CWS/CWS_30506_ui_pass_2_table_look_menu` @ `cc077d3579` (!2515, Schalter im Menü). Neuer lokaler
+  Branch `local/u88_user_menu_pages` in neuem Worktree `_Working-Tree/tl8-wt-u88`; nach dem Anlegen
+  `.claude/scripts/local-m2.sh` (falls kein Repo) und `.claude/scripts/rebuild-stale.sh`, JDK 21.
+- Menü heute: `AbstractMenuElement.createControl` macht je Gruppe/Quelle eine `ContextMenuContribution` (mit
+  Überschrift = `label()`); `ContextMenuOpener.assemble` baut daraus `List<MenuEntry>` (Trenner zwischen Beiträgen,
+  Überschrift vor beschrifteten, IDs `"<beitrag>:<index>"`); `ReactMenuControl.updateItems` schreibt `MenuState.items`;
+  `TLMenu.tsx` zeichnet mit `Menu`/`MenuItem`/`MenuHeader`/`MenuSeparator` aus `bridge/menu.tsx`.
+- Auswahl: `ReactMenuControl.handleSelectItem` schließt (`close()`) und ruft den Handler;
+  `ContextMenuOpener.handleSelect` versteckt (`_renderer.hide()`), leert `_active`, ruft `notifyClosed()`, führt aus.
+- Renderer mit echtem Menü: `ViewServlet.createWindowMenuOpener` (`ViewServlet.java:~658`) und
+  `ReactViewComponent` (`tl-chat-classic`, `~357`). Weitere `MenuRenderer` nur in Tests und `ViewCheck` (`tl-ai-views`).
+- Paket: `menu.css`; der Eintrag mit Weg wurde in `7e52647335` entfernt (`git show 7e52647335 --
+  tl-design-system/src/components/menu/menu.css` zeigt die Regeln `.tl-menu__item--nav .tl-menu__value` und
+  `.tl-menu__item--nav .tl-menu__chevron`).
+- DOM-Gates sind die Testdateien, die `lib/browser.mjs` importieren (`tools/run-tests.mjs`).
+
+## Aufgaben
+
+Reihenfolge: 1 → 2; 3 unabhängig; 4 nach 1 und 3; 5 nach 1; 6 nach 2; 7 zuletzt. Jede Aufgabe endet mit einem
+Commit; Gates je Aufgabe unten.
+
+### 1. Draht und Zusammensetzen (`com.top_logic.layout.react`, Sonnet)
+
+1. `state.proto`, `MenuState`: `EntryType.PAGE` mit JavaDoc („A row opening a page of the menu: its label is the
+   title, its value the choice in force on it.“); `Entry.page` (string, JavaDoc: die ID der Seite, absent = erste
+   Ebene; `{@link #id}` des `PAGE`-Eintrags) und `Entry.value` (string, nur an `PAGE`). Felder ans Ende der Nachricht.
+2. `ReactMenuControl.MenuEntry`: Felder `page` und `value` (beide nullable) ans Ende des Records; die bestehenden
+   Konstruktoren delegieren mit `null`. Fabriken `MenuEntry.page(String id, String label, String value)` und
+   `MenuEntry#onPage(String pageId)` (Kopie mit gesetzter Seite). `updateItems` schreibt für `PAGE` `id`, `label`,
+   `value` (falls nicht leer); für jeden Eintrag mit `page != null` `MenuState.Entry.PAGE__PROP`. Konstantennamen
+   aus dem generierten `MenuState` ablesen, nicht raten.
+3. Neuer Record `MenuPage(String label)` in `…/control/overlay/` (SPDX-Kopf, Klassen-JavaDoc): Seiten werden über
+   **Identität** gruppiert (gleiche Instanz = gleiche Seite), nicht über `equals` des Labels — darum `record` mit
+   überschriebenem `equals`/`hashCode` auf Identität **oder** finale Klasse; Plan-Review entscheidet anhand der
+   Konventionen im Paket.
+4. `ContextMenuContribution`: optionales Feld `MenuPage page()` mit neuem Konstruktor (bestehende unverändert).
+5. `ContextMenuOpener.assemble`:
+   - Beiträge ohne Seite wie heute.
+   - Beitrag mit Seite `p`, die noch nicht begonnen hat: Trenner, wenn vorher etwas steht **und** der unmittelbar
+     vorige sichtbare Beitrag nicht selbst auf einer Seite lag (aufeinanderfolgende Wahlzeilen bilden einen
+     Abschnitt); dann `MenuEntry.page("page:" + n, p.label(), null)`; danach die Einträge des Beitrags mit
+     `onPage(id)`. Überschrift des Beitrags nur, wenn die Seite **mehr als einen** sichtbaren Beitrag hat (eine
+     Seite mit einer Gruppe hat ihren Titel); Trenner zwischen den Beiträgen derselben Seite wie heute, mit `onPage`.
+   - Beiträge einer Seite stehen in der Konfiguration hintereinander; ein späterer Beitrag mit einer schon
+     abgeschlossenen Seite ist ein Programmierfehler (`IllegalStateException`).
+   - Wert: nach dem Zusammensetzen je Seite das Label des ersten Eintrags mit `active && !toggle`; den
+     `PAGE`-Eintrag durch einen mit diesem `value` ersetzen.
+   - Eine Seite ohne sichtbaren Beitrag erzeugt nichts (folgt aus „nur sichtbare Beiträge“).
+6. Schalter lässt offen:
+   - `MenuRenderer` bekommt `default void update(List<MenuEntry> items) {}` (JavaDoc: zeigt neue Einträge im offenen
+     Menü; ein Renderer ohne offenes Menü ignoriert es).
+   - `ContextMenuOpener.handleSelect`: ist `cmd != null && cmd.isToggle()`: **nicht** verstecken, `_active` behalten,
+     ausführen, dann `assemble(currentReactContext(), _active)` neu und `_renderer.update(menu.items())`;
+     `_activeCommands` auf das neue Ergebnis setzen. Sonst wie heute.
+   - `ReactMenuControl.handleSelectItem`: `close()` nur, wenn der gewählte Eintrag kein `toggle` ist (Eintrag über
+     die ID in `_entries` finden wie `stateOf`).
+   - `ViewServlet.createWindowMenuOpener` und `ReactViewComponent`: `update` → `menu.updateItems(items)`.
+7. Tests (`com.top_logic.layout.view/src/test/java/test/com/top_logic/layout/view/command/TestContextMenuOpener.java`,
+   dort liegt der `RecordingRenderer`): Seite mit einem Beitrag (Zeile, Einträge mit `page`, keine Überschrift,
+   Wert = aktive Alternative); Seite mit zwei Beiträgen (Überschriften, Trenner, Wert aus dem ersten mit Alternative,
+   ein Schalter-Beitrag liefert keinen Wert); zwei Seiten hintereinander ohne Trenner zwischen den Zeilen; leere
+   Seite erzeugt nichts; Schalter: kein `hide`, ein `update` mit umgelegtem `active`, `_active` bleibt (zweite
+   Auswahl wirkt). `TestControlStateSchema`: neue Felder. `RecordingRenderer` zeichnet `update` auf.
+   `ReactMenuControl`: Test, dass ein Schalter `open` nicht auf `false` setzt (bestehender
+   `TestReactMenuControl`).
+
+**Gates:** `mvn -B install -pl com.top_logic.layout.react,com.top_logic.layout.view` und
+`mvn -B test -DskipTests=false -pl com.top_logic.layout.react,com.top_logic.layout.view -Dtest=<FQN>` für die
+genannten Tests; `tl-chat-classic`, `tl-ai-views` kompilieren (`mvn -B install -pl tl-chat-classic,tl-ai-views`).
+
+### 2. Konfiguration `<page>` (`com.top_logic.layout.view`, Sonnet)
+
+1. Neue Klasse `PageCommandSource implements ViewCommandSource` in `…/view/command/` (SPDX, JavaDoc):
+   `Config` mit `@TagName("page")`, `@ClassDefault`, `label` (geerbt, optional), Liste `getSources()`
+   (`PolymorphicConfiguration<? extends ViewCommandSource>`) mit `@DefaultContainer`, damit
+   `<page><label>…</label><density-commands/><table-view-commands/></page>` ohne Zwischenelement geht. Plan-Review
+   prüft die Schreibweise gegen ein bestehendes Beispiel mit `@DefaultContainer` und polymorpher Liste (und gegen
+   die TypedConfiguration-Fallen in der Engine-`CLAUDE.md`).
+   `getCommands(context)`: alle Befehle der Quellen hintereinander (für Verwender außerhalb eines Menüs);
+   `getSources()` für das Menü; `title()` = eigenes Label, sonst das der einzigen Quelle.
+2. `AbstractMenuElement.createControl`: Quelle `PageCommandSource` → eine `MenuPage(heading(title))` und je innerer
+   Quelle eine `ContextMenuContribution(setter, commands, heading(label), page)`. Andere Quellen wie heute.
+3. `user-menu.view.xml`: `<command-sources>` wie in der Spec (Label `Appearance`/`Darstellung`); Kommentar über
+   den Quellen nachziehen (Wahlzeilen, Seiten). Mit `XMLPrettyPrinter` normalisieren
+   (`mvn exec:java@normalize-layouts` oder der Weg aus `build-conformance.md`).
+4. Overlay der Demo (`com.top_logic.demo.react/…/user-menu.view.xml`) prüfen: trägt es eigene Quellen, bleiben die
+   in der ersten Ebene.
+5. JavaDoc → `tools/check-messages-en.sh` (Projekt-Repo) erzeugt `messages_en`; `messages_de` nachziehen.
+6. Test in `layout.view`: ein Menü mit `<page>` aus XML geladen ergibt zwei Beiträge mit derselben `MenuPage`;
+   Titel ohne eigenes Label = Label der Quelle. Vorbild: `TestMenuTriggerVisibility` (lädt Menüs aus XML).
+
+**Gates:** wie 1, dazu `tools/check-messages-en.sh` grün.
+
+### 3. Paket (`tl-design-system`, Sonnet)
+
+1. `menu.css`, nach `.tl-menu__item--check`:
+   - Wahlzeile: `.tl-menu__item--nav .tl-menu__value` und `.tl-menu__item--nav .tl-menu__chevron` aus `7e52647335^`
+     zurück (Kommentar: U88 statt Z9/#30102).
+   - Rückweg: `.tl-menu__item--back .tl-menu__chevron` (vor dem Titel, `icon-secondary`, nicht schrumpfend); der
+     Titel trägt `tl-type-body-strong` über die Klasse am Element, nicht im CSS.
+   - Seite: `.tl-menu__page` (`display: flex; flex-direction: column;`), Einblenden per `@keyframes` mit
+     `var(--tl-duration-…)`/`var(--tl-easing-…)` (Namen aus `tokens.json` ablesen, nur bestehende Tokens),
+     Richtung über `data-tl-state~="back"` am `.tl-menu__page` (Zustand = Attribut). Keine eigene
+     `prefers-reduced-motion`-Regel: die globale in `base.css` gilt.
+2. `menu.contract.md`: Typ `page`, Felder `page`/`value`, Klassen `--nav`, `--back`, `__value`, `__chevron`,
+   `__page`, Attribut `data-tl-state="back"`, Tastaturtabelle aus der Spec, „ein Schalter lässt das Menü offen“.
+3. `menu.spec.html`: Benutzermenü erste Ebene (drei Wahlzeilen, eine mit langem Label → Ellipse) und Seite
+   „Darstellung“ (Rückweg, Dichte, Tabellen mit zwei Schaltern).
+4. Tests: was `lint-css`, Vertrags- und Klassen-Tests für neue Klassen verlangen (`tools/lint-css.mjs`
+   Modifier-Liste, `test/contracts-*.test.mjs`); neues DOM-Gate `test/menu-dom.test.mjs` (importiert
+   `lib/browser.mjs`, Vorbild `tabellenmenues-dom.test.mjs`): im Specimen steht `__value` und `__chevron` einer
+   Wahlzeile auf einer Linie mit dem Label, das lange Label ist abgeschnitten (`scrollWidth > clientWidth`), Wert und
+   Chevron behalten ihre Breite.
+
+**Gates:** `npm run build`, `npm test`, `npm run test:dom`, `node tools/lint-css.mjs` grün.
+
+### 4. Client (`com.top_logic.layout.react/react-src`, Sonnet)
+
+1. `TLMenu.tsx`:
+   - `page: string | null` im Zustand; beim Schließen (`open` → false) auf `null`.
+   - Erste Ebene: Einträge ohne `page`; ein `PAGE`-Eintrag als `MenuItem` mit `className="tl-menu__item--nav"`,
+     `trailing` = `<span className="tl-menu__value tl-type-body">{value}</span>` (wenn vorhanden) und Chevron
+     (`ThemeIcon` bzw. das Icon, das `7e52647335^` in `TableViewOptions.tsx` für `__chevron` nutzte); `onSelect`
+     öffnet die Seite (kein Server-Kommando).
+   - Seite: `<div className="tl-menu__page" data-tl-state=…>` mit Rückweg-`MenuItem`
+     (`className="tl-menu__item--back"`, Label = Titel, Chevron vorn), `MenuSeparator`, dann die Einträge mit
+     `page === id` wie heute gezeichnet.
+   - Tasten (am `Menu`, vor dem Roving): `ArrowRight` auf einer Wahlzeile öffnet; `ArrowLeft` auf der Seite und
+     `Escape` auf der Seite gehen zurück (Escape mit `preventDefault` **und** `stopPropagation`, damit
+     `usePopupSurface` nicht schließt — Plan-Review prüft, wo Escape heute abgefangen wird).
+   - Fokus: nach dem Öffnen der erste wählbare Eintrag der Seite (nicht der Rückweg); nach dem Zurück die Wahlzeile
+     der Seite (per `id` des `PAGE`-Eintrags als DOM-`id`, eindeutig gemacht mit `controlId`).
+   - Breite: beim ersten Zeichnen offen die Breite der Oberfläche messen und als `minWidth` setzen, bis das Menü
+     schließt. `Menu` bekommt dafür eine optionale Prop `style`, die mit dem Stil der Oberfläche zusammengeführt
+     wird; kein Wert im CSS.
+2. `bridge/menu.tsx`: nur, was 1 braucht (`style`-Prop); Roving bleibt, weil nur die gezeigte Ebene im DOM steht.
+3. Vitest (`bridge/menu.test.tsx` bzw. ein Test zu `TLMenu`): Wahlzeile zeigt Wert, öffnet per Klick und →,
+   Rückweg per Klick, ←, Escape; Escape auf erster Ebene schließt (sendet `close`); Fokusziele; Wiederöffnen
+   beginnt auf erster Ebene; ein `update` der `items` bei offener Seite bleibt auf der Seite.
+
+**Gates:** `mvn -B install -pl com.top_logic.layout.react` (Vitest und Typecheck laufen im Build) grün.
+
+### 5. MUI-Adapter (`com.top_logic.layout.react.mui`, Sonnet)
+
+`MuiMenuAdapter.tsx` folgt dem Vertrag: Seiten mit Rückweg und Wert, dieselben Tasten; der Kommentar „The contract
+has no submenus“ wird ersetzt. Vitest wie in 4.3 für den Adapter. **Gates:**
+`mvn -B install -pl com.top_logic.layout.react.mui` grün.
+
+### 6. Doku (`tl-docs`, Sonnet)
+
+Artikel, der das Benutzermenü und `<command-sources>` beschreibt (`view-layer/app-shell.md`, sonst `overlays.md`):
+`<page>` mit Beispiel aus der Spec, Wert, Titel, „ein Overlay kann eine Quelle als Seite beitragen“. **Gate:**
+`TestDocumentation` im Build von `layout.view` mit Tests.
+
+### 7. Abnahme (Orchestrator)
+
+1. Alle Gates: `npm test`, `npm run test:dom`, `lint-css`; Maven `layout.react`, `layout.view`,
+   `layout.react.mui`, `tl-chat-classic`, `tl-ai-views` mit `-DskipTests=false`; `check-messages-en.sh`.
+2. Lokale Demo (`tl-demo-react`, Memory „Lokale Demo statt Docker“, Kopf von `components.css` prüfen): Fenster
+   1469 × 812, hell und dunkel, normal und kompakt; jede Zeile der Tabelle „Verhalten“ der Spec mit Maus und
+   Tastatur; Schalter ohne Reload in zwei Tabellen und nach Reload; Menü ganz sichtbar ohne Scrollen.
+3. Hendrik zeigen. Erst nach „passt“: Ticket anlegen und annehmen, Commits umschreiben, Branch
+   `CWS/CWS_<ticket>_user_menu_pages`, Push nur nach Freigabe.
+
+## Bekannte Fallen
+
+- `messages_en.properties` nie von Hand; JavaDoc der neuen Klassen und Config-Properties erzeugt Schlüssel.
+- Neue `.java`: SPDX-Kopf und Klassen-JavaDoc; neue/geänderte XML normalisiert (`build-conformance.md`).
+- `{@link}` statt `{@code}` für Symbole; in `.proto` `{@link #feld}`.
+- Lokal immer `mvn clean install` (Memory „Lokale Builds immer clean“), JDK 21.
+- Alte Paketkopie im `target` der Demo (Memory „Alte Paket-Kopie im target“).
