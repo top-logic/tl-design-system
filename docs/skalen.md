@@ -3439,7 +3439,7 @@ nur hat sie niemand an jeder Stelle gesetzt.
 | Kein Icon-Knopf | Aufklapper (`tl-toggle`), Einträge der eingeklappten Sidebar (Menüeinträge), Symbol- und Farbraster (Auswahlzellen). |
 | Quadrat | `.tl-button--icon` schrumpft in keiner Flex-Zeile (`flex-shrink: 0`, Test in `square.test.mjs`). |
 | Hover-Auslöser | Ein Auslöser, der seine Fläche beim Zeigen öffnet, trägt keinen Tooltip — die Fläche sagt es schon. |
-| Spaltenwahl | Immer `sm`; umgesetzt im Stapel !2228–!2231 (U86), nicht in #30528. |
+| Spaltenwahl | Immer `sm`; umgesetzt im Stapel !2228–!2231 (U89), nicht in #30528. |
 
 **Warum über den Container:** Ein Knopf weiß nicht, wo er steht; die Zeile weiß es. Setzt jeder Aufrufer die Größe
 selbst, fehlt sie beim nächsten neuen Control wieder — genau das war der Befund. Außen nicht: `chat` (eigene Klassen,
