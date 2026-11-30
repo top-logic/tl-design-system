@@ -74,7 +74,7 @@ Tabellen
 | Escape auf der ersten Ebene | Menü schließt, Fokus auf den Auslöser (wie heute) |
 | Alternative auf einer Seite wählen (Sprache, Theme, Dichte) | wirkt, **Menü bleibt offen** auf der Seite, die Alternative zeigt sich in Kraft (Nachtrag 30.11.) |
 | Befehl der ersten Ebene wählen (Abmelden, Einstellungen, …) | wirkt, Menü schließt (wie heute) |
-| Klick auf den Auslöser (Avatar) bei offenem Menü | Menü schließt (Nachtrag 30.11.; heute öffnet es sofort wieder) |
+| Klick auf den Auslöser (Avatar) bei offenem Menü | Menü schließt (wie heute) |
 | Schalter umlegen (Zebra, Linien) | wirkt sofort, **Menü bleibt offen** auf der Seite, der Schalter zeigt den neuen Stand |
 | Klick außerhalb | Menü schließt (wie heute) |
 | Menü neu öffnen | immer auf der ersten Ebene |

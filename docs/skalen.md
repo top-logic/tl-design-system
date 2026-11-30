@@ -3503,8 +3503,8 @@ Themewechsel).
 
 - **Eine Wahl auf einer Seite schließt das Menü nicht** — Alternative (Theme, Dichte, Sprache) wie Schalter. Gerade
   mit zwei Ebenen soll man mehreres in einem Besuch einstellen; die Zeile zeigt danach den neuen Wert. Geschlossen
-  wird durch einen Klick daneben, einen zweiten Klick auf den Auslöser (Avatar) oder Escape (auf einer Seite zuerst
-  zurück). Befehle der ersten Ebene (Abmelden, Einstellungen, …) schließen weiter: sie öffnen etwas oder beenden die
+  wird durch einen Klick daneben, einen zweiten Klick auf den Auslöser (Avatar; das konnte es schon) oder Escape (auf
+  einer Seite zuerst zurück). Eine Seite trägt darum nur Wahlen, keine Befehle, die etwas öffnen. Befehle der ersten Ebene (Abmelden, Einstellungen, …) schließen weiter: sie öffnen etwas oder beenden die
   Sitzung.
 - **Der Fokus beim Öffnen einer Seite steht auf der Alternative in Kraft**, ohne eine solche auf dem ersten Eintrag.
 - **Die Wahlzeile hält vorn den Platz eines Icons frei**, wenn die erste Ebene Icons trägt: eine Fluchtlinie für alle

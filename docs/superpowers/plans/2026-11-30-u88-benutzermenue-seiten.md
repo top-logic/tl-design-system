@@ -303,3 +303,25 @@ Stand: `local/u88_user_menu_pages` @ HEAD in `tl8-wt-u88` (Aufgaben 1–6 fertig
 **Gates wie Aufgaben 1–6**, dazu Abnahme in der lokalen Demo: Theme „Hell“ wählen → Menü bleibt offen, Seite
 „Theme“ zeigt „Hell“ in Kraft, zurück → Zeile zeigt „Hell“; Klick auf Avatar schließt; Klick daneben schließt;
 Escape wie gehabt; „Abmelden“/„Einstellungen“ schließen.
+
+### Korrekturen nach dem Plan-Review des Nachtrags (30.11., Opus) — gelten vor 8–10
+
+- **Aufgabe 9 entfällt.** `TLMenuRegion.handleClick` fragt schon `pressClosedSurface()` (`TLMenuRegion.tsx:55-63`);
+  mit echtem Zeiger schließt ein zweiter Klick auf den Avatar das Menü (Orchestrator nachgeprüft 30.11.). Der Befund
+  kam von zwei Klicks, bevor das Menü offen war. Optional ein Vitest für `TLMenuRegion` als Wache.
+- **8:** kein eigenes `Set<String>`; eine Regel `MenuEntry#keepsMenuOpen()` (`toggle() || page() != null`), genutzt
+  in `ReactMenuControl.handleSelectItem` und in `ContextMenuOpener.handleSelect` (Eintrag per ID in den `items` der
+  `Assembly` nachschlagen). Kein Code zum „Fokus wiederfinden“ (Einträge haben `key=item.id`). Test statt „`update`
+  ohne offenes Menü“: ein Befehl, der beim Ausführen den Close-Handler auslöst → `assemble` auf leerem `_active`
+  liefert `null` → `close()`, kein `update`. Vitest: fokussieren und Enter, nicht `click()`.
+- **8, Regel festhalten:** eine `<page>` trägt nur Wahlen (Alternativen, Schalter), keine Befehle, die etwas öffnen —
+  im JavaDoc von `PageCommandSource` und in `app-shell.md`.
+- **10, Fokus:** in `TLMenu.tsx` zuerst `[role="menuitem"][aria-current="true"]:not([disabled])`, sonst das bisherige
+  Ziel; im MUI-Adapter ebenso und `firstItemId` (Tab-Stopp) auf die Alternative in Kraft. Anzupassende Tests:
+  `TLMenu.test.tsx:173-185` und `:236-245`, `MuiMenuAdapter.test.tsx:340-349`.
+- **10, Icon-Platz:** kein CSS — `.tl-icon-sm` gibt einem leeren `span` schon 1em (`base.css:202-211`). Über die
+  Prop `leading` von `MenuItem`; Bedingung `items.some(i => !i.page && i.type === 'item' && i.icon && i.icon !== 'none')`.
+  MUI: leeres `ListItemIcon`. Specimen `menu.spec.html:69-71` mit Icon-Einträgen und Wahlzeilen.
+- **Texte nachziehen:** `menu.contract.md:23, 37, 50`; `app-shell.md:184, 190`; JavaDoc `TLMenu.tsx:19-22`,
+  `MuiMenuAdapter.tsx:127-128, 143-144`, `ReactMenuControl:386-392`, `ContextMenuOpener:50-54`.
+- **Abnahme:** Auslöser mit echtem Zeiger klicken, nicht per `element.click()` (der zählt als Tastatur).
