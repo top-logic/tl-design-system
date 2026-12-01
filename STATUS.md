@@ -154,7 +154,13 @@ Stands nachziehen. Quellen: Spec §4 und „Abnahme“, `skalen.md` „Welle 4�
 
 * **Gantt und Flow nativ neu bauen** (Hendrik, 23.10.) statt SVG über den GWT-Client — eigenes Projekt, Bernhard
   gehört an den Tisch; bis dahin nur funktionale Fixes (U24).
-* **Wo `derive` rechnet** und wie veraltete Kundenthemes erkannt werden — Vorschlag Trac #29909 an Bernhard.
+* **Wo `derive` rechnet** und wie veraltete Kundenthemes erkannt werden — Trac #29909. Anlass neu: !2483 (jhu) lässt
+  XML-Werte von `UIThemeService` gegen `tokens.css` gewinnen. Vorlage für das Gespräch mit Bernhard:
+  `docs/analyse/2026-12-01-29909-entscheidungsvorlage.md` (eine Frage: Theme zur Laufzeit ändern?).
+* **Reviews jhu (01.12.):** !2569 freigegeben; Kommentar ohne Freigabe an !2483 (erst #29909), !2546 (Fenster unter
+  die Insel verschiebbar, MUI 16 px, Tests), !2547 (5 s am interaktiven Tooltip), !2548 (Reveal im Klick für iOS,
+  Test), !2550 (Chevron-Commit `638fc1e03e` gepusht, Jenkins angefragt). Rücklink in `skalen.md` (01.12.). Nach dem Merge in
+  `skalen.md` nachtragen und dabei entscheiden: `env()` ohne Token (!2546), Touch-Regel der Segmente (!2548).
 * **Spaltenfilter:** keine neue Gestaltung, bis Bernhard die Semantik entscheidet (U64).
 * **Tabelle ohne Schatten** (23.11., `skalen.md`): Ticket #30507 (angenommen, ohne weiteres Review), Engine-Branch `CWS/CWS_30507_table_no_shadow` (`8105e2d003`) lokal, Gates grün; wartet auf Push, PR und Merge.
 
