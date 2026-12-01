@@ -3549,3 +3549,23 @@ Spec und Plan: `docs/superpowers/*/2026-12-01-u90-*`.
 **Offen für die Spec:** was die Zeile „Darstellung“ als Wert zeigt; ob eine Gruppe mit nur zwei Alternativen eine
 eigene Seite braucht; Tastatur (→ öffnet, ← und Escape führen zurück) und Fokus nach dem Rückweg. **Schnitt:** eigener
 PR, auf Docker durchgetestet, nach !2515.
+
+### Drill-in: ein Rücklink statt des Pfads (01.12., Review !2550, #30591)
+
+**Anlass:** Am Handy zeigte die Leiste über dem Detail von `<adaptive-detail>` den ganzen Pfad; er brach auf mehrere
+Zeilen, lange Namen liefen ohne „…“ über den Rand, ein Eintrag war 20 px hoch.
+
+**Entschieden (Hendrik):**
+
+- **Ein Link zur vorigen Ebene.** Kompakt (bis 768 px) steht über dem Detail nur „‹ <vorige Ebene>“, eine Zeile,
+  gekürzt mit „…“, 48 px hoch (`--tl-size-8`), Name für Screenreader „Zurück zu …“. Breit gibt es keine Leiste, wie
+  bisher. Löst „Breadcrumb in AdaptiveDetail ist `TLBreadcrumb`“ (Welle 4c, oben) ab.
+- **Ein Rückweg, ein Zeichen.** Das Chevron von `ICON_PREVIOUS`, wie die Seiten des Benutzermenüs (U88). Der Pfeil
+  (`fa-arrow-left`, im PR als `ICON_BACK` neu) ist wieder entfernt (Commit `638fc1e03e` auf dem PR-Branch).
+- **Die gezeigte Ebene nennt sich in der Leiste nicht.** Bewusst so gelassen und im Einsatz zu verproben. Fehlt sie,
+  dann der Name neben dem Link (wie iOS) oder ein Titel am Detail.
+
+**Verworfen:** der ganze Pfad (Gründe oben).
+
+**Offen:** Nach dem Rückweg auf die erste Ebene landet der Fokus auf `body` (wie vorher mit dem Pfad); die Leiste ist
+kein `<nav>` mehr. Kandidaten für ein Folgeticket.
