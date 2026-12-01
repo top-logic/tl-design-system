@@ -3508,7 +3508,43 @@ Themewechsel).
   Sitzung.
 - **Der Fokus beim Öffnen einer Seite steht auf der Alternative in Kraft**, ohne eine solche auf dem ersten Eintrag.
 - **Die Wahlzeile hält vorn den Platz eines Icons frei**, wenn die erste Ebene Icons trägt: eine Fluchtlinie für alle
-  Beschriftungen. Die Regel „Einstellungen tragen kein Icon“ bleibt.
+  Beschriftungen. Die Regel „Einstellungen tragen kein Icon“ bleibt. **Überholt 01.12.:** Wahlzeilen tragen ein Icon
+  (siehe unten).
+
+**Nachgezogen 01.12. (Bernhard, Review !2557):** Den leeren Platz vor „Sprache“, „Theme“, „Darstellung“ las Bernhard
+als Fehler („Empfinde nur ich das als richtig hässlich?“). Abgehoben ist die Wahlzeile schon rechts durch Wert und
+Chevron und als Gruppe durch den Trenner; die Lücke fügt nichts hinzu und bricht die Leselinie. **Darum trägt jede
+Zeile eines Menüs mit Icons ein Icon, auch die Wahlzeile** (`<page image="…">`: `bi-translate`, `bi-palette`,
+`bi-display`). Die Regel „Befehle tragen ein Icon, Einstellungen nicht“ (Tabellen-Popover, 19.11.) gilt nur noch für
+Popover ohne Icon-Spalte; eine Seite, deren Einträge keine Icons haben (Darstellung), bleibt ohne. Eine Wahlzeile ohne
+Icon hält den leeren Platz weiter, damit ihr Titel fluchtet.
+
+### Das Benutzermenü ordnet nach Nutzung: Kopf, Einstellungen, Konto, Abmelden (01.12., U90)
+
+**Anlass:** Beim Nachziehen von !2557 (Hendrik: „wenn wir das menü anfassen können wir es auch gleich noch etwas
+optimieren“). Abmelden war der erste Fokus — der riskanteste Eintrag an der bequemsten Stelle; wer angemeldet ist,
+stand nur am Auslöser; die meistgenutzten Einstellungen standen zuletzt; „Persönliche Einstellungen zurücksetzen“
+verwirft viel und stand gleichrangig neben „Einstellungen“; „Auf dieser Seite beginnen“ sagte nicht, ob die Seite
+schon Startseite ist; auf der Theme-Seite las sich „System“ wie ein weiteres Theme.
+
+**Entschieden (Hendrik):**
+
+- **Reihenfolge:** Kopf, Sprache/Theme/Darstellung, der Schalter „Auf dieser Seite beginnen“, die Kontogruppe
+  (Einstellungen, Meine letzten Änderungen, Sitzungsprotokoll), Beiträge der Module, zuletzt Abmelden. Technisch:
+  ein Menü stellt `<command-sources>`, dann `<groups>`, zuletzt die Befehle des Elements zusammen; Abmelden bleibt in
+  `<commands>` und steht damit auch hinter Gruppen, die ein Overlay ohne Position anhängt.
+- **Kopf mit Identität:** Avatar, Name, Login-Name (zweite Zeile entfällt, wenn sie den Namen wiederholt); nicht
+  wählbar, kein Fokusziel. Eigener Block: sein Name fluchtet nicht mit den Labels, der Avatar mit den Icons.
+- **„System“ hebt sich ab:** allein über einem Trenner, darunter „Folgt dem Betriebssystem · Dunkel“ — das Theme,
+  das gerade greift. Der Server kennt die Vorliebe des Betriebssystems nicht; er schickt beide Fassungen, der Client
+  wählt mit `prefers-color-scheme`. Nicht `data-tl-mode`: das ist der Modus des greifenden Themes.
+- **Startseite als Schalter:** an, wenn die aktuelle Seite die Startseite ist; ein Klick setzt oder vergisst sie, das
+  Menü bleibt offen, keine Infomeldung mehr.
+- **Zurücksetzen im Dialog „Einstellungen“**, Reiter „Konto“, mit derselben Bestätigung; nicht mehr im Menü.
+
+**Verworfen:** Abmelden als letzte Gruppe (ein Overlay ohne Position landete dahinter); „Systemeinstellung“ als neues
+Label ohne Hinweis; ein Schalter „Wie Betriebssystem“ über den Themes (ändert das Bedienmodell); Kopf ohne Avatar.
+Spec und Plan: `docs/superpowers/*/2026-12-01-u90-*`.
 
 **Offen für die Spec:** was die Zeile „Darstellung“ als Wert zeigt; ob eine Gruppe mit nur zwei Alternativen eine
 eigene Seite braucht; Tastatur (→ öffnet, ← und Escape führen zurück) und Fokus nach dem Rückweg. **Schnitt:** eigener
