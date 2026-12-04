@@ -55,7 +55,7 @@ Zeichen: ● vollständig abbildbar · ◐ teilweise · ○ fehlt in Figma · �
 | `card` | Card | `title` ↔ Titlebar, `children` ↔ Body, `header-content` ↔ Content- und Actions-Slot der Titlebar | ● (04.12.); `padding` nur Doku |
 | `window` | Dialog | `title` ↔ Titlebar (freigegeben, Content- und Actions-Slot), `children` ↔ Body, `actions` ↔ Footer-Slot (Button Bar) | ● (04.12.); `resizable`, Größe nur Doku |
 | `tab-bar` / `tab` | Tab Bar / Tab | `tabs` ↔ Tabs; `label`, `icon` ↔ Label, Glyph | ◐ Inhalt des aktiven Reiters liegt außerhalb der Tab Bar; Badge am Reiter fehlt |
-| `accordion` / `section` | Accordion / Accordion Section | `label`, `icon`, `expanded` ↔ Label, Icon, Expanded; `children` ↔ Panel | ◐ Accordion-Wurzel kein Slot; `commands` nur als Boolean Action; `exclusive`, `command-display` fehlen |
+| `accordion` / `section` | Accordion / Accordion Section | `sections` ↔ Sections-Slot (gebaut 04.12.); `label`, `icon`, `expanded` ↔ Label, Icon, Expanded; `children` ↔ Panel | ● ; `commands` nur als Boolean Action, `exclusive`, `command-display` nur Doku |
 | `wizard` / `step` | Wizard (+ Steps) | `counter`/`progress`/`step-list` ↔ Header; `children` ↔ Step content | ◐ Schrittliste (Steps) kein Slot; `icon` am Schritt fehlt |
 | `dashboard` / `tile`, `tiles` | Dashboard (Tile = Panel) | Einträge ↔ Kacheln; `label` ↔ Titlebar; `tiles` erzeugt eine Kachel je Objekt einer Liste (neu, #30549) | ◐ Dashboard kein Slot; `width` (quarter…full), `row-span` fehlen; gespeicherte Anordnung ist Laufzeit |
 | `object-list` | List / Item | `item` ↔ Item, `empty-text` ↔ Status Empty | ◐ `layout=grid` fehlt |
@@ -152,7 +152,7 @@ anderer Elemente; der Übersetzer erzeugt aus ihnen kein eigenes Element.
 
 1. ~~Form-Behälter und Formular-Gruppe~~ — gebaut 04.12.: Form, Form Group, Form Field mit Input-Slot und Lesewert
    (Field Value).
-2. **Wurzeln als Slot**: Table (Spalten), Accordion, Dashboard, Board, Wizard-Schritte, Steps. Heute feste Anzahl,
+2. **Wurzeln als Slot**: Table (Spalten), Dashboard, Board, Wizard-Schritte, Steps (Accordion gebaut 04.12.). Heute feste Anzahl,
    in einem View beliebig viele.
 3. ~~Fehlende Slots in Bestehendem~~ — gebaut 04.12.: App Shell, App Bar, Sidebar, Titlebar (Panel, Card, Dialog,
    Drawer), Dialog-Fuß, Popover Anchor.
