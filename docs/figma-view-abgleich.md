@@ -115,7 +115,7 @@ Zeichen: ● vollständig abbildbar · ◐ teilweise · ○ fehlt in Figma · �
 | `composition-table` | Table | | ◐ wie `table` |
 | `tree` | Tree / Tree Node | Knoten ↔ Nodes | ● |
 | `data-list` / `line` | List / List Item | `lines` ↔ Primary/Secondary, `leading`/`trailing` ↔ Leading/Trailing, `empty-text` ↔ Status | ◐ Kopf mit `title` und `search`, `group-by`, `row-actions` fehlen |
-| `kanban-board` | Board / Board Column / Board Card | Spalten ↔ Board Column (Cards-Slot), `card` ↔ Board Card | ◐ Board kein Slot |
+| `kanban-board` → `data-grid` | Board / Board Column / Board Card | Spalten ↔ Board Column (Cards-Slot, Titel mit Anzahl), `card` ↔ Board Card | ◐ Board kein Slot. **Offen in !2622 (#30666):** `data-grid` löst `kanban-board` ab, mit optionalen Zeilen (Swimlanes, `rows`, `row-label`, Anzahl je Zeile) und `hide-empty-columns`/`-rows`; das Paket benennt `board` in `data-grid` um. Nach dem Merge: Figma Board → Data Grid umbenennen, Variante mit Zeilenköpfen dazu |
 | `calendar` | Calendar Month | `granularity` MONTH | ◐ DAY, WEEK, WORK_WEEK, YEAR fehlen |
 | `chart` | Chart | Bar/Line, `noDataMessage` ↔ Empty | ● |
 
@@ -163,4 +163,4 @@ anderer Elemente; der Übersetzer erzeugt aus ihnen kein eigenes Element.
 - **Daten und Befehle**: Werden `attribute`, Spalten-Attribute und Befehle im Entwurf benannt (z. B. Ebenenname
   `field: name`), oder ergänzt sie der Entwickler nach der Übersetzung?
 - **Namen angleichen**: Figma-Namen weichen vom Tag ab (Split ↔ `split-panel`, Dialog ↔ `window`, List ↔
-  `data-list`, Board ↔ `kanban-board`, Media ↔ `image`). Umbenennen oder Zuordnung im Übersetzer?
+  `data-list`, Board ↔ `data-grid` (nach !2622), Media ↔ `image`). Umbenennen oder Zuordnung im Übersetzer?
