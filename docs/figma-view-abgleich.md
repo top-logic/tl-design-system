@@ -41,7 +41,7 @@ Zeichen: ● vollständig abbildbar · ◐ teilweise · ○ fehlt in Figma · �
 | `overlay` / `layer` | Overlay | Base ↔ Ebene `fill`, Overlay Action ↔ zweite Ebene, Position ↔ `position` | ◐ 3 von 10 Positionen, Aktion fest statt Slot |
 | `app-shell` | App Shell | Slots Header ↔ `header`, Notices ↔ `notices` (Show notices), Content ↔ `content`, Footer ↔ `footer` | ● (04.12.) |
 | `full-page` | — | Kinder | — Wurzel einer Seite, in Figma der Rahmen |
-| `side-rail` / `section` | — (nächstliegend Sidebar eingeklappt + Accordion Section) | Leiste mit Icon und Badge je Abschnitt; offen gestapelte Abschnitte mit Kopf; `side` (Seite), `width`, unterhalb `drawer-below` als Drawer | ○ neu auf master (#30568), ersetzt `chat-rail`; trägt die Chat-Seitenleiste und jede einklappbare Spalte neben einer Liste |
+| `side-rail` / `section` | Side Rail | Strip ↔ ein Icon je Abschnitt, Sections ↔ `sections` (je eine Accordion Section: `label`, `icon`, `open`, Panel ↔ Kinder), Side ↔ `side`, State ↔ `open` | ● (04.12.); Breite, Griff, Badges, Schublade unterhalb `drawer-below` nur Doku |
 | `display-switch` | — (Display=Regular/Compact an den Figma-Komponenten) | `regular` ↔ breiter Entwurf, `compact` ↔ schmaler Entwurf | — Struktur; zwei Entwürfe desselben Views werden zu einem Element |
 | `adaptive-detail` | Adaptive Detail | `detail-display` ↔ Display Split/Drawer; Compact-Zustände sind Breite | ● |
 | `tile-stack` | Tile Stack | Frame ↔ aktuelle Kachel; `frames` sind Routen | ◐ Routen nicht abbildbar |
@@ -158,7 +158,7 @@ anderer Elemente; der Übersetzer erzeugt aus ihnen kein eigenes Element.
    Drawer), Dialog-Fuß, Popover Anchor.
 4. **Fehlende Eigenschaften**: Stack `align`/`justify`/`wrap`, Card `padding`, Text `variant`, Dashboard-Kachel
    `width`/`row-span`, Badge an Tab, Sidebar Item, Bottom Bar Item, Avatar.
-5. **Fehlende Elemente**: `side-rail` (neu, in jedem Chat-View), `grid`, `tree-table`, Kalender Tag/Woche,
+5. **Fehlende Elemente** (`side-rail` gebaut 04.12.): `grid`, `tree-table`, Kalender Tag/Woche,
    Chat-Oberfläche; im Menü die Zeile `page`.
 
 ## Offene Entscheidungen
