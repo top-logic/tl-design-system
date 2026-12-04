@@ -51,8 +51,8 @@ Zeichen: ● vollständig abbildbar · ◐ teilweise · ○ fehlt in Figma · �
 
 | View-Element | Figma | Attribute / Kinder | Stand |
 |---|---|---|---|
-| `panel` | Panel | `title` ↔ Titlebar Title, `appearance` ↔ Surface Plain/Card, `children` ↔ Body, `commands` ↔ Titlebar Action / Button bar | ◐ `title-content` kein Slot; `command-display` fehlt; Minimized ist Zustand |
-| `card` | Card | `title` ↔ Titlebar, `children` ↔ Body | ◐ `header-content` kein Slot; `padding` (default/compact/none) fehlt |
+| `panel` | Panel | `title` ↔ Titlebar Title, `appearance` ↔ Surface Plain/Card, `children` ↔ Body; freigegebene Titlebar: `title-content` ↔ Content-Slot, Befehle ↔ Actions-Slot | ● (04.12.); Content steht in Figma vor den Aktionen, im Code direkt hinter dem Titel; `command-display`, `hover-actions` nur Doku |
+| `card` | Card | `title` ↔ Titlebar, `children` ↔ Body, `header-content` ↔ Content- und Actions-Slot der Titlebar | ● (04.12.); `padding` nur Doku |
 | `window` | Dialog | `title` ↔ Titlebar, `children` ↔ Body, `actions` ↔ Footer | ◐ `actions` fest zwei Knöpfe statt Slot; `resizable` fehlt |
 | `tab-bar` / `tab` | Tab Bar / Tab | `tabs` ↔ Tabs; `label`, `icon` ↔ Label, Glyph | ◐ Inhalt des aktiven Reiters liegt außerhalb der Tab Bar; Badge am Reiter fehlt |
 | `accordion` / `section` | Accordion / Accordion Section | `label`, `icon`, `expanded` ↔ Label, Icon, Expanded; `children` ↔ Panel | ◐ Accordion-Wurzel kein Slot; `commands` nur als Boolean Action; `exclusive`, `command-display` fehlen |
@@ -154,8 +154,8 @@ anderer Elemente; der Übersetzer erzeugt aus ihnen kein eigenes Element.
    (Field Value).
 2. **Wurzeln als Slot**: Table (Spalten), Accordion, Dashboard, Board, Wizard-Schritte, Steps. Heute feste Anzahl,
    in einem View beliebig viele.
-3. **Fehlende Slots in Bestehendem**: Panel `title-content`, Card `header-content`, Popover `trigger`, Dialog
-   `actions` (App Shell, App Bar, Sidebar gebaut 04.12.).
+3. **Fehlende Slots in Bestehendem**: Popover `trigger`, Dialog `actions` (App Shell, App Bar, Sidebar, Panel- und
+   Card-Kopf gebaut 04.12.).
 4. **Fehlende Eigenschaften**: Stack `align`/`justify`/`wrap`, Card `padding`, Text `variant`, Dashboard-Kachel
    `width`/`row-span`, Badge an Tab, Sidebar Item, Bottom Bar Item, Avatar.
 5. **Fehlende Elemente**: `side-rail` (neu, in jedem Chat-View), `grid`, `tree-table`, Kalender Tag/Woche,
