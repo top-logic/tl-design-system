@@ -39,7 +39,7 @@ Zeichen: ● vollständig abbildbar · ◐ teilweise · ○ fehlt in Figma · �
 | `grid` | — | `min-column-width`, `max-columns`, `gap` | ○ |
 | `split-panel` / `pane` | Split | `orientation` ↔ Orientation, Start pane / End pane ↔ `panes` | ◐ nur zwei Flächen; `resizable` fehlt; `size`/`min-size` aus der Breite |
 | `overlay` / `layer` | Overlay | Base ↔ Ebene `fill`, Overlay Action ↔ zweite Ebene, Position ↔ `position` | ◐ 3 von 10 Positionen, Aktion fest statt Slot |
-| `app-shell` | App Shell | `content` ↔ Content, `notices` ↔ Notices (Boolean) | ◐ `header` und `footer` fest eingebaut statt Slot |
+| `app-shell` | App Shell | Slots Header ↔ `header`, Notices ↔ `notices` (Show notices), Content ↔ `content`, Footer ↔ `footer` | ● (04.12.) |
 | `full-page` | — | Kinder | — Wurzel einer Seite, in Figma der Rahmen |
 | `side-rail` / `section` | — (nächstliegend Sidebar eingeklappt + Accordion Section) | Leiste mit Icon und Badge je Abschnitt; offen gestapelte Abschnitte mit Kopf; `side` (Seite), `width`, unterhalb `drawer-below` als Drawer | ○ neu auf master (#30568), ersetzt `chat-rail`; trägt die Chat-Seitenleiste und jede einklappbare Spalte neben einer Liste |
 | `display-switch` | — (Display=Regular/Compact an den Figma-Komponenten) | `regular` ↔ breiter Entwurf, `compact` ↔ schmaler Entwurf | — Struktur; zwei Entwürfe desselben Views werden zu einem Element |
@@ -70,8 +70,8 @@ Zeichen: ● vollständig abbildbar · ◐ teilweise · ○ fehlt in Figma · �
 
 | View-Element | Figma | Attribute / Kinder | Stand |
 |---|---|---|---|
-| `app-bar` | App Bar | `title`, `variant` ↔ Title, Variant; `leading`/`trailing`/`commands` ↔ Booleans | ◐ `leading`, `trailing`, `children` keine Slots |
-| `sidebar` | Sidebar | `items` ↔ Items, `collapsed` ↔ State | ◐ `header`, `footer` (+ eingeklappt) keine Slots |
+| `app-bar` | App Bar | `title`, `variant` ↔ Title, Variant; Slots Leading ↔ `leading`, Content ↔ `children`, Actions ↔ Befehle, Trailing ↔ `trailing` (Show … blendet aus) | ● (04.12.) |
+| `sidebar` | Sidebar | Slots Header ↔ `header`, Items ↔ `items`, Footer ↔ `footer`; in State=Collapsed ↔ `header-collapsed`, `footer-collapsed`; `collapsed` ↔ State | ● (04.12.) |
 | `nav-item`, `command-item` | Sidebar Item | `label`, `icon` ↔ Label, Glyph | ◐ Badge fehlt |
 | `group` (Sidebar) | Sidebar Item, Group=true | `label`, `icon`, `expanded`, `items` ↔ Kinder | ◐ Kinder kein Slot |
 | `section` (Sidebar) | Menu Header im Items-Slot | `label` | ◐ |
@@ -154,8 +154,8 @@ anderer Elemente; der Übersetzer erzeugt aus ihnen kein eigenes Element.
    (Field Value).
 2. **Wurzeln als Slot**: Table (Spalten), Accordion, Dashboard, Board, Wizard-Schritte, Steps. Heute feste Anzahl,
    in einem View beliebig viele.
-3. **Fehlende Slots in Bestehendem**: App Shell `header`/`footer`, App Bar `leading`/`trailing`, Sidebar
-   `header`/`footer`, Panel `title-content`, Card `header-content`, Popover `trigger`, Dialog `actions`.
+3. **Fehlende Slots in Bestehendem**: Panel `title-content`, Card `header-content`, Popover `trigger`, Dialog
+   `actions` (App Shell, App Bar, Sidebar gebaut 04.12.).
 4. **Fehlende Eigenschaften**: Stack `align`/`justify`/`wrap`, Card `padding`, Text `variant`, Dashboard-Kachel
    `width`/`row-span`, Badge an Tab, Sidebar Item, Bottom Bar Item, Avatar.
 5. **Fehlende Elemente**: `side-rail` (neu, in jedem Chat-View), `grid`, `tree-table`, Kalender Tag/Woche,
