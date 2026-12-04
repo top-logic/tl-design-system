@@ -1,8 +1,8 @@
 # Abgleich Figma-Bibliothek ↔ View-Elemente
 
-Stand 26.11.2026. Grundlage: alle View-Elemente mit `@TagName` in `com.top_logic.layout.view` und den Modulen, die
-eigene Elemente beitragen (tl-chat, Passkey, Captcha, BPE, Chart, Flow, TLScript-Editor) — 109 Elemente, davon 84 aus
-`element/`, `list/`, `tiles/`, `wizard/`, `slot/`; dazu die Komponenten der Figma-Bibliothek `02fjeGJYJVtkS13LqMk7G4`.
+Stand 04.12.2026, tl-engine-7 master `c03eff89f5`. Grundlage: alle View-Elemente mit `@TagName` in
+`com.top_logic.layout.view` und den Modulen, die eigene Elemente beitragen (tl-chat, Passkey, Captcha, BPE, Chart,
+Flow, TLScript-Editor) — 113 Elemente; dazu die Komponenten der Figma-Bibliothek `02fjeGJYJVtkS13LqMk7G4`.
 
 Zweck: Ein künftiger Übersetzer soll einen in Figma gebauten View in `*.view.xml` umsetzen. Die Tabelle sagt je
 View-Element, welche Figma-Komponente es zeichnet, wie Attribute und Kinder-Container auf Eigenschaften und Slots
@@ -36,6 +36,8 @@ Zeichen: ● vollständig abbildbar · ◐ teilweise · ○ fehlt in Figma · �
 | `overlay` / `layer` | Overlay | Base ↔ Ebene `fill`, Overlay Action ↔ zweite Ebene, Position ↔ `position` | ◐ 3 von 10 Positionen, Aktion fest statt Slot |
 | `app-shell` | App Shell | `content` ↔ Content, `notices` ↔ Notices (Boolean) | ◐ `header` und `footer` fest eingebaut statt Slot |
 | `full-page` | — | Kinder | — Wurzel einer Seite, in Figma der Rahmen |
+| `side-rail` / `section` | — (nächstliegend Sidebar eingeklappt + Accordion Section) | Leiste mit Icon und Badge je Abschnitt; offen gestapelte Abschnitte mit Kopf; `side` (Seite), `width`, unterhalb `drawer-below` als Drawer | ○ neu auf master (#30568), ersetzt `chat-rail`; trägt die Chat-Seitenleiste und jede einklappbare Spalte neben einer Liste |
+| `display-switch` | — (Display=Regular/Compact an den Figma-Komponenten) | `regular` ↔ breiter Entwurf, `compact` ↔ schmaler Entwurf | — Struktur; zwei Entwürfe desselben Views werden zu einem Element |
 | `adaptive-detail` | Adaptive Detail | `detail-display` ↔ Display Split/Drawer; Compact-Zustände sind Breite | ● |
 | `tile-stack` | Tile Stack | Frame ↔ aktuelle Kachel; `frames` sind Routen | ◐ Routen nicht abbildbar |
 | `login-backdrop` | Login Backdrop | `children` ↔ Card; `logo`, `title` fest | ● |
@@ -50,13 +52,13 @@ Zeichen: ● vollständig abbildbar · ◐ teilweise · ○ fehlt in Figma · �
 | `tab-bar` / `tab` | Tab Bar / Tab | `tabs` ↔ Tabs; `label`, `icon` ↔ Label, Glyph | ◐ Inhalt des aktiven Reiters liegt außerhalb der Tab Bar; Badge am Reiter fehlt |
 | `accordion` / `section` | Accordion / Accordion Section | `label`, `icon`, `expanded` ↔ Label, Icon, Expanded; `children` ↔ Panel | ◐ Accordion-Wurzel kein Slot; `commands` nur als Boolean Action; `exclusive`, `command-display` fehlen |
 | `wizard` / `step` | Wizard (+ Steps) | `counter`/`progress`/`step-list` ↔ Header; `children` ↔ Step content | ◐ Schrittliste (Steps) kein Slot; `icon` am Schritt fehlt |
-| `dashboard` / `tile` | Dashboard (Tile = Panel) | `tiles` ↔ Kacheln; `label` ↔ Titlebar | ◐ Dashboard kein Slot; `width` (quarter…full), `row-span` fehlen |
+| `dashboard` / `tile`, `tiles` | Dashboard (Tile = Panel) | Einträge ↔ Kacheln; `label` ↔ Titlebar; `tiles` erzeugt eine Kachel je Objekt einer Liste (neu, #30549) | ◐ Dashboard kein Slot; `width` (quarter…full), `row-span` fehlen; gespeicherte Anordnung ist Laufzeit |
 | `object-list` | List / Item | `item` ↔ Item, `empty-text` ↔ Status Empty | ◐ `layout=grid` fehlt |
 | `form` / `fields` | — (Stack mit Form Field) | `max-columns`, `label-position` (side/top/after/hidden/auto), Bearbeitungsmodus | ○ kein Form-Behälter |
 | `group` (Formular) | — | `label`, `border` (none/subtle/outlined), `collapsible` | ○ |
 | `config-form` | — | | ○ wie `form` |
 | `popover` | Popover | `content` ↔ Content | ◐ `trigger` kein Slot; `placement` fehlt |
-| `menu`, `context-menu` | Menu (Popover mit Menu Item) | Einträge ↔ Inhalt des Popover-Slots | ● |
+| `menu`, `context-menu` | Menu (Popover mit Menu Item) | Einträge ↔ Inhalt des Popover-Slots; `command-group` ↔ Gruppe von Menu Items | ◐ `page` (Zeile mit gewählter Option, öffnet eine Unterseite) fehlt als Menu Item mit Wert und Pfeil |
 | `floating-action` | Floating Action | `actions` ↔ Type Single/Extended/Speed dial, `label` | ◐ `position` fehlt |
 
 ## Navigation
@@ -128,8 +130,10 @@ Zeichen: ● vollständig abbildbar · ◐ teilweise · ○ fehlt in Figma · �
 `login-methods`, `login-commands`, `second-factor-choice`, `passkey-login`, `passkey-registration`, `captcha`
 (Login Form zeigt Anmeldeweg und Alternativen nur als Bild).
 
-**Chat (tl-chat)** — `chat`, `chat-dock`, `chat-rail` (+ `section`), `chat-conversation`, `chat-sources`: ○ ganze
-Oberfläche fehlt in der Bibliothek. `chat-channels`, `page-selection` sind Daten.
+**Chat (tl-chat)** — `chat`, `chat-dock`, `chat-conversation`, `chat-sources`, `presentation-pane` (zeigt, was auf
+einem Kanal steht, als Formular, Tabelle oder Diagramm, mit Zurück): ○ ganze Oberfläche fehlt in der Bibliothek.
+Die Seitenleiste der Chat-Views ist seit #30568 das allgemeine `side-rail` (Layout). `chat-channels`,
+`page-selection` sind Daten.
 
 ## Figma ohne eigenes View-Element
 
@@ -148,7 +152,8 @@ anderer Elemente; der Übersetzer erzeugt aus ihnen kein eigenes Element.
    `header`/`footer`, Panel `title-content`, Card `header-content`, Popover `trigger`, Dialog `actions`.
 4. **Fehlende Eigenschaften**: Stack `align`/`justify`/`wrap`, Card `padding`, Text `variant`, Dashboard-Kachel
    `width`/`row-span`, Badge an Tab, Sidebar Item, Bottom Bar Item, Avatar.
-5. **Fehlende Elemente**: `grid`, `tree-table`, Kalender Tag/Woche, Chat-Oberfläche.
+5. **Fehlende Elemente**: `side-rail` (neu, in jedem Chat-View), `grid`, `tree-table`, Kalender Tag/Woche,
+   Chat-Oberfläche; im Menü die Zeile `page`.
 
 ## Offene Entscheidungen
 
