@@ -59,9 +59,9 @@ Zeichen: ● vollständig abbildbar · ◐ teilweise · ○ fehlt in Figma · �
 | `wizard` / `step` | Wizard (+ Steps) | `counter`/`progress`/`step-list` ↔ Header; `children` ↔ Step content | ◐ Schrittliste (Steps) kein Slot; `icon` am Schritt fehlt |
 | `dashboard` / `tile`, `tiles` | Dashboard (Tile = Panel) | Einträge ↔ Kacheln; `label` ↔ Titlebar; `tiles` erzeugt eine Kachel je Objekt einer Liste (neu, #30549) | ◐ Dashboard kein Slot; `width` (quarter…full), `row-span` fehlen; gespeicherte Anordnung ist Laufzeit |
 | `object-list` | List / Item | `item` ↔ Item, `empty-text` ↔ Status Empty | ◐ `layout=grid` fehlt |
-| `form` / `fields` | — (Stack mit Form Field) | `max-columns`, `label-position` (side/top/after/hidden/auto), Bearbeitungsmodus | ○ kein Form-Behälter |
-| `group` (Formular) | — | `label`, `border` (none/subtle/outlined), `collapsible` | ○ |
-| `config-form` | — | | ○ wie `form` |
+| `form` / `fields` | Form | `children` ↔ Fields (Form Field, Form Group), `max-columns` ↔ Columns 1/2, `noModelMessage` ↔ Content=Empty | ● (04.12.); `label-position` des Layouts steht je Feld, Bearbeitungsmodus nur Doku |
+| `group` (Formular) | Form Group | `label` ↔ Title, `border` ↔ Border None/Separator/Outlined, `collapsible`/`collapsed` ↔ Collapsible/Expanded, Kopfknöpfe ↔ Actions, Kinder ↔ Body | ● (04.12.) |
+| `config-form` | Form | | ● wie `form` |
 | `popover` | Popover | `content` ↔ Content | ◐ `trigger` kein Slot; `placement` fehlt |
 | `menu`, `context-menu` | Menu (Popover mit Menu Item) | Einträge ↔ Inhalt des Popover-Slots; `command-group` ↔ Gruppe von Menu Items | ◐ `page` (Zeile mit gewählter Option, öffnet eine Unterseite) fehlt als Menu Item mit Wert und Pfeil |
 | `floating-action` | Floating Action | `actions` ↔ Type Single/Extended/Speed dial, `label` | ◐ `position` fehlt |
@@ -82,7 +82,8 @@ Zeichen: ● vollständig abbildbar · ◐ teilweise · ○ fehlt in Figma · �
 ## Eingaben
 
 `field` und `value-input` zeichnen ein Form Field; das Steuerelement richtet sich nach dem Attributtyp
-(`input-control`). Darum ist die Figma-Komponente im Feld der Hinweis auf den Typ.
+(`input-control`). Es steht im Slot „Input“ des Form Field (seit 04.12.); die Komponente darin ist der Hinweis auf
+den Typ.
 
 | Figma im Form Field | Attributtyp / Steuerelement | Stand |
 |---|---|---|
@@ -96,9 +97,9 @@ Zeichen: ● vollständig abbildbar · ◐ teilweise · ○ fehlt in Figma · �
 |---|---|---|
 | `label` | Form Field Label | ● |
 | `placeholder`, `clearable`, `icon` | Field Placeholder, Clearable, Show icon | ● |
-| `label-position` (default, above-value, above-input, before-value, after-value, hide-label, placeholder) | Label position Top/Side | ◐ 2 von 7 |
-| `readonly` / Ansichtsmodus | — | ○ Field zeigt nur Disabled, keinen Lesemodus (Ausnahme Rich Text, Compact Field) |
-| `full-line` | — | ○ hängt am fehlenden Form-Raster |
+| `label-position` (default, above-value, above-input, before-value, after-value, hide-label, placeholder) | Label position Top/Side/After/Hidden | ◐ 4 von 7, Rest in der Doku |
+| `readonly` / Ansichtsmodus | Field Value im Input-Slot | ● (04.12.) |
+| `full-line` | Form Group über beide Spalten | ◐ |
 
 ## Anzeige
 
@@ -149,8 +150,8 @@ anderer Elemente; der Übersetzer erzeugt aus ihnen kein eigenes Element.
 
 ## Was für die Übersetzung fehlt — nach Gewicht
 
-1. **Form-Behälter und Formular-Gruppe** (`form`, `fields`, `group`): fast jeder View hat ein Formular. Dazu
-   `label-position` mit allen Werten und ein Lesemodus des Felds.
+1. ~~Form-Behälter und Formular-Gruppe~~ — gebaut 04.12.: Form, Form Group, Form Field mit Input-Slot und Lesewert
+   (Field Value).
 2. **Wurzeln als Slot**: Table (Spalten), Accordion, Dashboard, Board, Wizard-Schritte, Steps. Heute feste Anzahl,
    in einem View beliebig viele.
 3. **Fehlende Slots in Bestehendem**: App Shell `header`/`footer`, App Bar `leading`/`trailing`, Sidebar
