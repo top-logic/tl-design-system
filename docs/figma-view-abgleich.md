@@ -53,7 +53,7 @@ Zeichen: ● vollständig abbildbar · ◐ teilweise · ○ fehlt in Figma · �
 |---|---|---|---|
 | `panel` | Panel | `title` ↔ Titlebar Title, `appearance` ↔ Surface Plain/Card, `children` ↔ Body; freigegebene Titlebar: `title-content` ↔ Content-Slot, Befehle ↔ Actions-Slot | ● (04.12.); Content steht in Figma vor den Aktionen, im Code direkt hinter dem Titel; `command-display`, `hover-actions` nur Doku |
 | `card` | Card | `title` ↔ Titlebar, `children` ↔ Body, `header-content` ↔ Content- und Actions-Slot der Titlebar | ● (04.12.); `padding` nur Doku |
-| `window` | Dialog | `title` ↔ Titlebar, `children` ↔ Body, `actions` ↔ Footer | ◐ `actions` fest zwei Knöpfe statt Slot; `resizable` fehlt |
+| `window` | Dialog | `title` ↔ Titlebar (freigegeben, Content- und Actions-Slot), `children` ↔ Body, `actions` ↔ Footer-Slot (Button Bar) | ● (04.12.); `resizable`, Größe nur Doku |
 | `tab-bar` / `tab` | Tab Bar / Tab | `tabs` ↔ Tabs; `label`, `icon` ↔ Label, Glyph | ◐ Inhalt des aktiven Reiters liegt außerhalb der Tab Bar; Badge am Reiter fehlt |
 | `accordion` / `section` | Accordion / Accordion Section | `label`, `icon`, `expanded` ↔ Label, Icon, Expanded; `children` ↔ Panel | ◐ Accordion-Wurzel kein Slot; `commands` nur als Boolean Action; `exclusive`, `command-display` fehlen |
 | `wizard` / `step` | Wizard (+ Steps) | `counter`/`progress`/`step-list` ↔ Header; `children` ↔ Step content | ◐ Schrittliste (Steps) kein Slot; `icon` am Schritt fehlt |
@@ -62,7 +62,7 @@ Zeichen: ● vollständig abbildbar · ◐ teilweise · ○ fehlt in Figma · �
 | `form` / `fields` | Form | `children` ↔ Fields (Form Field, Form Group), `max-columns` ↔ Columns 1/2, `noModelMessage` ↔ Content=Empty | ● (04.12.); `label-position` des Layouts steht je Feld, Bearbeitungsmodus nur Doku |
 | `group` (Formular) | Form Group | `label` ↔ Title, `border` ↔ Border None/Separator/Outlined, `collapsible`/`collapsed` ↔ Collapsible/Expanded, Kopfknöpfe ↔ Actions, Kinder ↔ Body | ● (04.12.) |
 | `config-form` | Form | | ● wie `form` |
-| `popover` | Popover | `content` ↔ Content | ◐ `trigger` kein Slot; `placement` fehlt |
+| `popover` | Popover Anchor | `trigger` ↔ Trigger-Slot, `content` ↔ Content-Slot des freigegebenen Popover | ● (04.12.); `placement`, `open-on` nur Doku |
 | `menu`, `context-menu` | Menu (Popover mit Menu Item) | Einträge ↔ Inhalt des Popover-Slots; `command-group` ↔ Gruppe von Menu Items | ◐ `page` (Zeile mit gewählter Option, öffnet eine Unterseite) fehlt als Menu Item mit Wert und Pfeil |
 | `floating-action` | Floating Action | `actions` ↔ Type Single/Extended/Speed dial, `label` | ◐ `position` fehlt |
 
@@ -154,8 +154,8 @@ anderer Elemente; der Übersetzer erzeugt aus ihnen kein eigenes Element.
    (Field Value).
 2. **Wurzeln als Slot**: Table (Spalten), Accordion, Dashboard, Board, Wizard-Schritte, Steps. Heute feste Anzahl,
    in einem View beliebig viele.
-3. **Fehlende Slots in Bestehendem**: Popover `trigger`, Dialog `actions` (App Shell, App Bar, Sidebar, Panel- und
-   Card-Kopf gebaut 04.12.).
+3. ~~Fehlende Slots in Bestehendem~~ — gebaut 04.12.: App Shell, App Bar, Sidebar, Titlebar (Panel, Card, Dialog,
+   Drawer), Dialog-Fuß, Popover Anchor.
 4. **Fehlende Eigenschaften**: Stack `align`/`justify`/`wrap`, Card `padding`, Text `variant`, Dashboard-Kachel
    `width`/`row-span`, Badge an Tab, Sidebar Item, Bottom Bar Item, Avatar.
 5. **Fehlende Elemente**: `side-rail` (neu, in jedem Chat-View), `grid`, `tree-table`, Kalender Tag/Woche,
