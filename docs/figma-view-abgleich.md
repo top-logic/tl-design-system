@@ -57,7 +57,7 @@ Zeichen: ● vollständig abbildbar · ◐ teilweise · ○ fehlt in Figma · �
 | `tab-bar` / `tab` | Tab Bar / Tab | `tabs` ↔ Tabs; `label`, `icon` ↔ Label, Glyph | ◐ Inhalt des aktiven Reiters liegt außerhalb der Tab Bar; Badge am Reiter fehlt |
 | `accordion` / `section` | Accordion / Accordion Section | `sections` ↔ Sections-Slot (gebaut 04.12.); `label`, `icon`, `expanded` ↔ Label, Icon, Expanded; `children` ↔ Panel | ● ; `commands` nur als Boolean Action, `exclusive`, `command-display` nur Doku |
 | `wizard` / `step` | Wizard (+ Steps) | `counter`/`progress`/`step-list` ↔ Header; `children` ↔ Step content | ◐ Schrittliste (Steps) kein Slot; `icon` am Schritt fehlt |
-| `dashboard` / `tile`, `tiles` | Dashboard (Tile = Panel) | Einträge ↔ Kacheln; `label` ↔ Titlebar; `tiles` erzeugt eine Kachel je Objekt einer Liste (neu, #30549) | ◐ Dashboard kein Slot; `width` (quarter…full), `row-span` fehlen; gespeicherte Anordnung ist Laufzeit |
+| `dashboard` / `tile`, `tiles` | Dashboard (Tile = Panel) | Tiles-Slot ↔ Kacheln (gebaut 04.12.); `label` ↔ Titlebar; `width` (quarter…full) aus der Breite der Kachel zum Dashboard, `row-span` aus der Höhe | ● ; gespeicherte Anordnung und Bearbeitungsmodus nur Doku |
 | `object-list` | List / Item | `item` ↔ Item, `empty-text` ↔ Status Empty | ◐ `layout=grid` fehlt |
 | `form` / `fields` | Form | `children` ↔ Fields (Form Field, Form Group), `max-columns` ↔ Columns 1/2, `noModelMessage` ↔ Content=Empty | ● (04.12.); `label-position` des Layouts steht je Feld, Bearbeitungsmodus nur Doku |
 | `group` (Formular) | Form Group | `label` ↔ Title, `border` ↔ Border None/Separator/Outlined, `collapsible`/`collapsed` ↔ Collapsible/Expanded, Kopfknöpfe ↔ Actions, Kinder ↔ Body | ● (04.12.) |
@@ -152,12 +152,11 @@ anderer Elemente; der Übersetzer erzeugt aus ihnen kein eigenes Element.
 
 1. ~~Form-Behälter und Formular-Gruppe~~ — gebaut 04.12.: Form, Form Group, Form Field mit Input-Slot und Lesewert
    (Field Value).
-2. **Wurzeln als Slot**: Table (Spalten), Dashboard, Board, Wizard-Schritte, Steps (Accordion gebaut 04.12.). Heute feste Anzahl,
+2. **Wurzeln als Slot**: Table (Spalten), Board, Wizard-Schritte, Steps (Accordion und Dashboard gebaut 04.12.). Heute feste Anzahl,
    in einem View beliebig viele.
 3. ~~Fehlende Slots in Bestehendem~~ — gebaut 04.12.: App Shell, App Bar, Sidebar, Titlebar (Panel, Card, Dialog,
    Drawer), Dialog-Fuß, Popover Anchor.
-4. **Fehlende Eigenschaften**: Stack `align`/`justify`/`wrap`, Card `padding`, Text `variant`, Dashboard-Kachel
-   `width`/`row-span`, Badge an Tab, Sidebar Item, Bottom Bar Item, Avatar.
+4. **Fehlende Eigenschaften**: Stack `align`/`justify`/`wrap`, Card `padding`, Text `variant`, Badge an Tab, Sidebar Item, Bottom Bar Item, Avatar.
 5. **Fehlende Elemente** (`side-rail` gebaut 04.12.): `grid`, `tree-table`, Kalender Tag/Woche,
    Chat-Oberfläche; im Menü die Zeile `page`.
 
