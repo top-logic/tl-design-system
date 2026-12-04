@@ -4,6 +4,11 @@ Stand 04.12.2026, tl-engine-7 master `c03eff89f5`. Grundlage: alle View-Elemente
 `com.top_logic.layout.view` und den Modulen, die eigene Elemente beitragen (tl-chat, Passkey, Captcha, BPE, Chart,
 Flow, TLScript-Editor) — 113 Elemente; dazu die Komponenten der Figma-Bibliothek `02fjeGJYJVtkS13LqMk7G4`.
 
+**Maßstab (Hendrik 04.12.):** Die Komponenten müssen nicht alles darstellen, vor allem keine Daten. Ein Agent baut
+aus einem Figma-View echte TL-React-Views; er braucht aus Figma Struktur, Anordnung und Beschriftung, den Rest
+entnimmt er der Doku (Abschnitt „Functions“ je Komponente, `contract.md`). Eine Lücke zählt darum nur, wenn sich
+ein View ohne sie nicht zusammensetzen lässt; was nur ein Attribut oder Verhalten ist, genügt in der Doku.
+
 Zweck: Ein künftiger Übersetzer soll einen in Figma gebauten View in `*.view.xml` umsetzen. Die Tabelle sagt je
 View-Element, welche Figma-Komponente es zeichnet, wie Attribute und Kinder-Container auf Eigenschaften und Slots
 fallen, und was fehlt.
@@ -160,7 +165,6 @@ anderer Elemente; der Übersetzer erzeugt aus ihnen kein eigenes Element.
 - **Struktur-Elemente ohne Darstellung** (`switch`, `visible-if`, `view-ref`, `slot`): Wie markiert ein Entwurf sie?
   Vorschlag: Rahmen mit Namensschema `view-ref: <pfad>` / `visible-if`, die der Übersetzer liest und Figma nur als
   Gruppierung zeigt.
-- **Daten und Befehle**: Werden `attribute`, Spalten-Attribute und Befehle im Entwurf benannt (z. B. Ebenenname
-  `field: name`), oder ergänzt sie der Entwickler nach der Übersetzung?
+- **Daten und Befehle**: entschieden (04.12.) — nicht im Entwurf; der Agent ergänzt sie nach der Doku.
 - **Namen angleichen**: Figma-Namen weichen vom Tag ab (Split ↔ `split-panel`, Dialog ↔ `window`, List ↔
   `data-list`, Board ↔ `data-grid` (nach !2622), Media ↔ `image`). Umbenennen oder Zuordnung im Übersetzer?
