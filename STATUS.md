@@ -13,7 +13,7 @@ Lagebild: http://localhost:8138/ (liest „## Gesamtplan“)
 
 | PR | Ticket | Basis | Stand |
 |---|---|---|---|
-| !2579 | #30640 Benutzermenü ordnen: Kopf, Reihenfolge, System-Hinweis, Startseiten-Schalter (U90) | master | bhu REQUEST_CHANGES 01.12. („logout last“?) → Begründung 02.12.; bhu fragte nach dem Platz für „Über“ → eigene Gruppe direkt über Abmelden, master mit !2603 gemergt, gepusht 03.12.; Build 2119 grün, mergeable; bhu neu angefragt 03.12. — **wartet auf bhu**; RequiresMigration (Reihenfolge aller Menüs, Menü-Adapter) |
+| !2579 | #30640 Benutzermenü ordnen: Kopf, Reihenfolge, System-Hinweis, Startseiten-Schalter (U90) | master | bhu REQUEST_CHANGES 01.12. („logout last“?) → Begründung 02.12.; bhu fragte nach dem Platz für „Über“ → eigene Gruppe direkt über Abmelden, master mit !2603 gemergt, gepusht 03.12.; Build 2119 grün; bhu neu angefragt 03.12. — 04.12. Konflikt mit !2655 (#30674, Menü-Baustein `useMenuPages`); master am 07.12. lokal gemergt (4779d2cecc: master-`useMenuPages` und -Beschreibung behalten, Identitätskopf darauf) — **Push, `jenkins`, bhu neu anfragen**; RequiresMigration (Reihenfolge aller Menüs, Menü-Adapter) |
 | — | #30232 Filter-Popover | — | Draft !2231 geschlossen 24.11., Branch bleibt; Umbau auf Bernhards Filtermodell (!2413), dann neuer PR von master |
 
 **Nach den Merges der Handy-Reihe** in `skalen.md` nachtragen und dabei entscheiden: `env()` ohne Token (!2546),
