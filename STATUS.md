@@ -6,14 +6,14 @@ Entscheidungen stehen in `docs/skalen.md`, Befunde des UI-Durchgangs in `docs/ui
 
 Lagebild: http://localhost:8138/ (liest „## Gesamtplan“)
 
-## Jetzt (Stand 04.12.)
+## Jetzt (Stand 07.12.)
 
 **Offen auf unserer Seite** (Abgleich Gitea 04.12.; seit 24.11. gemergt: !2228, !2229, !2458, !2461, !2489, !2394,
 !2419, !2515, !2557, dazu die Handy-Reihe !2546–!2550, !2569, !2588):
 
 | PR | Ticket | Basis | Stand |
 |---|---|---|---|
-| !2579 | #30640 Benutzermenü ordnen: Kopf, Reihenfolge, System-Hinweis, Startseiten-Schalter (U90) | master | bhu REQUEST_CHANGES 01.12. („logout last“?) → Begründung 02.12.; bhu fragte nach dem Platz für „Über“ → eigene Gruppe direkt über Abmelden, master mit !2603 gemergt, gepusht 03.12.; Build 2119 grün; bhu neu angefragt 03.12. — 04.12. Konflikt mit !2655 (#30674, Menü-Baustein `useMenuPages`); master am 07.12. lokal gemergt (4779d2cecc: master-`useMenuPages` und -Beschreibung behalten, Identitätskopf darauf) — **Push, `jenkins`, bhu neu anfragen**; RequiresMigration (Reihenfolge aller Menüs, Menü-Adapter) |
+| !2579 | #30640 Benutzermenü ordnen: Kopf, Reihenfolge, System-Hinweis, Startseiten-Schalter (U90) | master | master mit !2655 (#30674, `useMenuPages`) gemergt und MUI-Kopf auf `sx` umgestellt (`d079d3dd12`), gepusht 07.12.; Build 2199 grün; **wartet auf bhu** (neu angefragt 07.12.) — Merge vor dem 15.12.; RequiresMigration (Reihenfolge aller Menüs, Menü-Adapter) |
 | — | #30232 Filter-Popover | — | Draft !2231 geschlossen 24.11., Branch bleibt; Umbau auf Bernhards Filtermodell (!2413), dann neuer PR von master |
 
 **Nach den Merges der Handy-Reihe** in `skalen.md` nachtragen und dabei entscheiden: `env()` ohne Token (!2546),
