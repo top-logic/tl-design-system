@@ -86,7 +86,7 @@ Stands nachziehen. Quellen: Spec §4 und „Abnahme“, `skalen.md` „Welle 4�
   auf `tl:`-Namen um (Modelldaten einmal migriert; der Server löst die Namen über eine Tabelle zum alten Bild auf),
   Schritt 2 lässt React das Sprite zeichnen, die Tabelle fällt mit Classic. Im Code geprüft: Die Auflösung liegt auf dem
   Server, für `tl:` braucht `ThemeImage` einen neuen Zweig, rund 70 Icons legt React selbst fest, und die Icon-Auswahl (Classic und React, `IconInputControl.Config`) muss in Schritt 1 nur noch `tl:`-Namen anbieten. Kein FA-Zwischenschritt.
-  Offen: Zählung „was kommt in React an“, 124 unsichere Dateien, Startliste.
+  Zählung „was kommt in React an“ in `docs/migration/react-icon-zaehlung.md` (26.11.). Offen: 124 unsichere Dateien, Startliste.
 * Kunden-Typografie, wenn ein Kunde die Schrift tauscht: offen sind die Metrik-Normalisierung im `@font-face`, der Rückfall
   ohne `tnum` und die Prüfung eines Kundenthemes (Schrift, Schnitte, `tnum`, Zeichensatz). Dringend erst mit dem ersten Kunden.
 
