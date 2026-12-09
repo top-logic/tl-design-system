@@ -6,7 +6,7 @@ Entscheidungen stehen in `docs/skalen.md`, Befunde des UI-Durchgangs in `docs/ui
 
 Lagebild: http://localhost:8138/ (liest „## Gesamtplan“)
 
-## Jetzt (Stand 07.12.)
+## Jetzt (Stand 09.12.)
 
 **Offen auf unserer Seite** (Abgleich Gitea 04.12.; seit 24.11. gemergt: !2228, !2229, !2458, !2461, !2489, !2394,
 !2419, !2515, !2557, dazu die Handy-Reihe !2546–!2550, !2569, !2588):
@@ -14,6 +14,9 @@ Lagebild: http://localhost:8138/ (liest „## Gesamtplan“)
 | PR | Ticket | Basis | Stand |
 |---|---|---|---|
 | !2579 | #30640 Benutzermenü ordnen: Kopf, Reihenfolge, System-Hinweis, Startseiten-Schalter (U90) | master | master mit !2655 (#30674, `useMenuPages`) gemergt und MUI-Kopf auf `sx` umgestellt (`d079d3dd12`), gepusht 07.12.; Build 2199 grün; **wartet auf bhu** (neu angefragt 07.12.) — Merge vor dem 15.12.; RequiresMigration (Reihenfolge aller Menüs, Menü-Adapter) |
+| !2681 | #30734 TSX-Lint-Gate: kein Hex, keine Farbe über `style`, nur `tl-`-Klassen, kein SVG-Maß per Attribut; Restfunde behoben, Ausnahmen je Datei (nur schrumpfend) | master | gepusht 07.12., **wartet auf bhu** und Jenkins; NoPreview |
+| !2708 | #30777 JobStatus nennt den Schritt einmal (U9) | master | gepusht 09.12., **wartet auf bhu** und Jenkins |
+| !2709 | #30778 Kamera: kein Greif-Cursor am Kamera-Dialog (U8), `busy` am Button-Part statt `disabled` für elf Knöpfe (S1, Fokus bleibt), Dateiauswahl ohne Kamera | master | gepusht 09.12. (Nachschub Werteliste-Sperre), **wartet auf bhu** und Jenkins; RequiresMigration (eigene `Button`-Parts beachten `busy`) |
 | — | #30232 Filter-Popover | — | Draft !2231 geschlossen 24.11., Branch bleibt; Umbau auf Bernhards Filtermodell (!2413), dann neuer PR von master |
 
 **Nach den Merges der Handy-Reihe** in `skalen.md` nachtragen und dabei entscheiden: `env()` ohne Token (!2546),
@@ -38,7 +41,7 @@ MUI-Demo und Theme `weich`, Befunde U69–U83 in `docs/ui-durchgang.md`; Komment
 
 **Weiter — Hendrik wählt:**
 
-1. Kleine Korrekturen U8, U9, U11, U17, U22, U10 (Kalender-ARIA) — je eigener PR von master.
+1. Kleine Korrekturen U17, U22, U10 (Kalender-ARIA) — je eigener PR von master (U8, U9 in !2709/!2708; U11 war mit 5c erledigt).
 2. U68 Theme-Eingabe prüft Nicht-Farbwerte nicht (Entscheidung); U84 Filter per Rechtsklick zurücksetzen (eigener PR).
 3. U91 anonymer Info-Knopf öffnet „Über“ direkt (niedrige Priorität, nach !2579).
 
@@ -70,7 +73,7 @@ Stands nachziehen. Quellen: Spec §4 und „Abnahme“, `skalen.md` „Welle 4�
 | Kundenprojekt Stufe A in der Demo-App gezeigt (JSON mit Hausfarbe → `derive` → Gate grün → Kundenlook) | 1 | offen | Spec §3 |
 | Themes in der Engine: `UIThemeService` setzt `data-tl-theme` statt `data-theme`, Demo zeigt ein Zweit-Theme (Paketseite fertig); vorher die Leser der XML-Werte auf `--tl-*` umstellen | 1 | offen | Spec §2, Trac #29909 |
 | Tokens in Figma, Modi Hell/Dunkel, Blattnamen = Tokennamen | 1 | erledigt 17.11.; Komponenten laufend: Bibliothek Figma `02fjeGJYJVtkS13LqMk7G4` (Tokens, Icons auf Lucide 0.460.0, Button, Field, Form Field, Choice, Toggle, Select mit Chips, Pill, Badge, Alert mit Notice Bar und Snackbar, Tooltip, Progress mit Spinner, Divider, Avatar, Tabs, Breadcrumb, Card, Popover, Titlebar, Button Bar, Panel, Accordion, Dialog, Drawer, Menu, Toolbar, Floating Action, App Bar, Sidebar, Bottom Bar, Steps, Wizard, Table, Tree, List, Reorder List, Board, Calendar, Dashboard, Compact Field, Slider, Swatch, Picker, Color Picker, Icon Picker, File, Value List, Rich Text, Image Field, Text, Prose, Media, Overlay, Chart, Skeleton, Status, Job Status, App Shell, Layout (Stack, Inset, Item), Columns, Split mit Griff, Tile Stack, Adaptive Detail, Drag (Drop Target, Drop Hint), Slide, Login Form mit Login Card, Login Backdrop mit Halbton-Raster und Wortmarke; Schatten folgen dem Modus über Farbvariablen; Card-Kopf ist die Titlebar, Dashboard-Kacheln sind Panels mit Titlebar; keine abgelösten Kopien: Inhaltsbereiche sind Slots (Popover, Card, Panel, Dialog, Drawer, Accordion Section, Wizard, Toolbar), Select Popup, Menu und die Picker sind Popover-Instanzen, Calendar Month nutzt die Toolbar; Icon Picker und Chart zeigen Laden/leer/Fehler als Status; erledigte Steps tragen den Namen im freigegebenen Link-Button); Doku `r0LCAH2pa4nxcUU2JNkBZu` mit Skelett aller 69 Code-Komponenten, Seite „Status“ zeigt Stand je Komponente (25.11.: alle 69 gebaut und dokumentiert, jede Doku-Seite mit Abschnitt „Functions“ aus dem contract.md (Funktion, Auslöser, ● in Figma / ◐ teilweise / ○ nur im Code); Sammlungen als Slot: List, Sidebar, Select-Chips, Board Column, Tab Bar, Breadcrumb, Bottom Bar, Tree; Zweck der Bibliothek: Views bauen, die später in TL-Views übersetzt werden; Bewegung (Slide, Tile Stack, Halbton-Raster) nur als Standbild; eingeklappter Split zeigt den Knopf unter statt über dem Titel; offen: Image Field ohne ganzseitige Ansicht und Bild-Editor, Rich Text ohne Quelltext-Modus; Flächen folgen der Dichte nicht (`skalen.md` 24.11.), Scrollknöpfe der Tabs); Bibliothek vollständig (04.12.: Side Rail als 70. Komponente, ersetzt chat-rail), offen nur die genannten Abweichungen; Abgleich mit den View-Elementen in `docs/figma-view-abgleich.md` (Stand master 04.12.): Form, Form Group und Form Field mit Input-Slot und Lesewert (Field Value) gebaut 04.12.; für die Übersetzung fehlen vor allem Wurzeln als Slot (Table, Board; Accordion und Dashboard seit 04.12.) (App Shell, App Bar, Sidebar, Titlebar von Panel/Card/Dialog/Drawer, Dialog-Fuß und Popover Anchor mit Slots für alle Kinder-Container seit 04.12.); Doku-Instanzen am 26.11. alle auf die neueste Fassung umgehängt | Figma `02fje…` / `r0LC…` |
-| TSX-Lint: kein Hex, kein `style={{ color }}`, nur `tl-`-Klassen; Restfunde `ColorPopup.tsx` `#000000`, Serverwert im Klassennamen `tl-{stack,columns,grid}--gap-${gap}` | 1 | offen | Spec §5 |
+| TSX-Lint: kein Hex, kein `style={{ color }}`, nur `tl-`-Klassen; Restfunde `ColorPopup.tsx` `#000000`, Serverwert im Klassennamen `tl-{stack,columns,grid}--gap-${gap}` | 1 | PR !2681 (#30734), wartet auf Review | Spec §5 |
 
 **Offen zu entscheiden** (Hendrik):
 

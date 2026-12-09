@@ -1804,6 +1804,15 @@ Regel `.tl-button[aria-busy]` (`cursor: progress`) stand vor `:disabled` und ver
 Fortschrittszeiger über einem nicht bedienbaren Knopf wäre eine falsche Einladung; die Regeln aus #29675
 stehen seit 01.10. in `button.css`. Der Vertrag sagt darum „Puls“, nicht „Zeiger“.
 
+**Nachgezogen 09.12. (#30778): beschäftigt ist nicht `disabled`.** *Befund:* Nach einem Foto lag der Fokus auf
+`body` (S1). Ein fokussierter Knopf, der `disabled` wird, verliert in Chrome den Fokus an die Seite, sobald ein Frame
+dazwischen liegt, und bekommt ihn danach nicht zurück; jeder Upload länger als ein Frame löste es aus. *Entschieden
+(Hendrik 09.12.):* Der Button-Part kennt `busy` — kein natives `disabled`, sondern `aria-disabled` und `aria-busy`
+(`buttonPartAttributes`), der Klick wird verworfen, der Knopf behält den Fokus. `[aria-disabled="true"]` sieht aus
+wie `:disabled`, der Zeiger bleibt `default`, der Puls bleibt der Hinweis. Alle elf Knöpfe, die beim Arbeiten
+`disabled` waren, nutzen es; jedes Control sperrt den Klick zusätzlich selbst, falls ein Kunden-Part `busy` nicht
+kennt (Migration im Ticket). *Verworfen:* nur die Kamera umstellen (die übrigen Knöpfe behielten den Fehler).
+
 **Stapel-Übergang: acht Regeln des Altbestands lesen die Ebenen.** *Befund:* Der Altbestand stapelt bei
 9000–12000, das Paket bei 1000–1200 (`layer-*`). Das Popup des Select, auf `layer-popover` gestellt,
 lag dadurch **unter** dem Dialog-Backdrop (Literal 10000) — eine Regression gegenüber dem alten Popup.

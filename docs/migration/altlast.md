@@ -1006,9 +1006,9 @@ passt in die kleine Scheibe), FileChips im Kommentar eines Tickets (Ablegen per 
 
 | # | Befund | Ergebnis |
 |---|---|---|
-| S1 | Nach dem **ersten** Foto stand der Fokus auf `body`; bei jedem weiteren Foto (Maus wie Enter) kehrte er zum Kamera-Knopf zurück | nicht nachgestellt; vermutlich zeichnet die View beim ersten Kanalwert neu (Bild und Download erscheinen). Beobachten |
+| S1 | Nach dem **ersten** Foto stand der Fokus auf `body`; bei jedem weiteren Foto (Maus wie Enter) kehrte er zum Kamera-Knopf zurück | **behoben 09.12. in #30778 (!2709).** Ursache: `disabled={uploading}` — ein fokussierter Knopf, der `disabled` wird, verliert den Fokus an `body`, sobald ein Frame dazwischen liegt; nicht das erste Foto, sondern ein Upload länger als ein Frame (nachgestellt mit 1,5 s Verzögerung). Der Button-Part kennt jetzt `busy` (skalen „Busy“) |
 | S2 | Druckknopf bündig in der Ecke des Dokuments, Schatten am Rand abgeschnitten | behoben: `tl-overlay__action` mit `margin: var(--tl-space-xs)` |
-| S3 | JobStatus zeigt den Namen des aktuellen Schritts zweimal sichtbar (Live-Zeile und Liste) | wie Spec §7 (Schrittzeile sichtbar); `docs/ui-durchgang.md` U9 |
+| S3 | JobStatus zeigt den Namen des aktuellen Schritts zweimal sichtbar (Live-Zeile und Liste) | behoben 09.12. in #30777 (!2708): Schritt in der Live-Zeile nur vorgelesen; `docs/ui-durchgang.md` U9 |
 | S4 | URL-Sprung weg vom Ticket mit abgelegter Datei → „Internal error“ (`ChannelVetoException`) | bekannt seit 12.10. (Sichtprüfung 3b, (f)), Router, nicht 5b |
 
 Nicht geprüft: Hellmodus und Kompakt in der Demo (das Umschalten per Attribut erreichte die Panels nicht; das Paket
