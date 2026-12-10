@@ -13,6 +13,8 @@ Lagebild: http://localhost:8138/ (liest „## Gesamtplan“)
 
 | PR | Ticket | Basis | Stand |
 |---|---|---|---|
+| !2737 | #30808 Kalender: die Termin-Listen tragen nur Termine (U10) | master | gepusht 10.12., **zuerst mergen**; wartet auf bhu und Jenkins |
+| !2738 | #30810 Kalender: gezogener Termin springt nicht zurück, Klick wählt Termin im Zeitraster, lange Titel brechen um | master | gepusht 10.12., **nach !2737 mergen**: danach master hereinholen (Konflikt in Specimen und Vertrag des Kalenders, lokal schon einmal gelöst), pushen, `jenkins` neu; geprüft in Chrome und Safari, nicht in Firefox (U95) |
 | !2715 | #30781 Rich-Text-Leiste: Menü-Auslöser nennen die gültige Wahl (U17) | master | gepusht 10.12. mit angepasstem MUI-Adaptertest (Build 2313 war UNSTABLE), **wartet auf bhu** und Jenkins |
 | — | #30232 Filter-Popover | — | Draft !2231 geschlossen 24.11., Branch bleibt; Umbau auf Bernhards Filtermodell (!2413), dann neuer PR von master |
 
@@ -38,7 +40,7 @@ MUI-Demo und Theme `weich`, Befunde U69–U83 in `docs/ui-durchgang.md`; Komment
 
 **Weiter — Hendrik wählt:**
 
-1. U10 Kalender-ARIA — eigener PR von master; Entscheidung offen, ob eigene Schicht für die Termine des Monats (U8, U9, U22 gemergt, U17 in !2715, U11 mit 5c erledigt).
+1. U92 Kalender, Monat packen (Balken in freie Zeilen, „+n weitere“ für Balken); erst nach dem Merge von !2737 und !2738.
 2. U68 Theme-Eingabe prüft Nicht-Farbwerte nicht (Entscheidung); U84 Filter per Rechtsklick zurücksetzen (eigener PR).
 3. U91 anonymer Info-Knopf öffnet „Über“ direkt (niedrige Priorität; !2579 ist gemergt).
 
