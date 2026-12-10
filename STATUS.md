@@ -6,17 +6,14 @@ Entscheidungen stehen in `docs/skalen.md`, Befunde des UI-Durchgangs in `docs/ui
 
 Lagebild: http://localhost:8138/ (liest „## Gesamtplan“)
 
-## Jetzt (Stand 09.12.)
+## Jetzt (Stand 10.12.)
 
-**Offen auf unserer Seite** (Abgleich Gitea 04.12.; seit 24.11. gemergt: !2228, !2229, !2458, !2461, !2489, !2394,
-!2419, !2515, !2557, dazu die Handy-Reihe !2546–!2550, !2569, !2588):
+**Offen auf unserer Seite** (Abgleich Gitea 10.12.; seit 24.11. gemergt: !2228, !2229, !2458, !2461, !2489, !2394,
+!2419, !2515, !2557, die Handy-Reihe !2546–!2550, !2569, !2588, am 09.12. !2579, !2681, !2708, !2709, !2716):
 
 | PR | Ticket | Basis | Stand |
 |---|---|---|---|
-| !2579 | #30640 Benutzermenü ordnen: Kopf, Reihenfolge, System-Hinweis, Startseiten-Schalter (U90) | master | master mit !2655 (#30674, `useMenuPages`) gemergt und MUI-Kopf auf `sx` umgestellt (`d079d3dd12`), gepusht 07.12.; Build 2199 grün; **wartet auf bhu** (neu angefragt 07.12.) — Merge vor dem 15.12.; RequiresMigration (Reihenfolge aller Menüs, Menü-Adapter) |
-| !2681 | #30734 TSX-Lint-Gate: kein Hex, keine Farbe über `style`, nur `tl-`-Klassen, kein SVG-Maß per Attribut; Restfunde behoben, Ausnahmen je Datei (nur schrumpfend) | master | gepusht 07.12., **wartet auf bhu** und Jenkins; NoPreview |
-| !2708 | #30777 JobStatus nennt den Schritt einmal (U9) | master | gepusht 09.12., **wartet auf bhu** und Jenkins |
-| !2709 | #30778 Kamera: kein Greif-Cursor am Kamera-Dialog (U8), `busy` am Button-Part statt `disabled` für elf Knöpfe (S1, Fokus bleibt), Dateiauswahl ohne Kamera | master | gepusht 09.12. (Nachschub Werteliste-Sperre), **wartet auf bhu** und Jenkins; RequiresMigration (eigene `Button`-Parts beachten `busy`) |
+| !2715 | #30781 Rich-Text-Leiste: Menü-Auslöser nennen die gültige Wahl (U17) | master | gepusht 10.12. mit angepasstem MUI-Adaptertest (Build 2313 war UNSTABLE), **wartet auf bhu** und Jenkins |
 | — | #30232 Filter-Popover | — | Draft !2231 geschlossen 24.11., Branch bleibt; Umbau auf Bernhards Filtermodell (!2413), dann neuer PR von master |
 
 **Nach den Merges der Handy-Reihe** in `skalen.md` nachtragen und dabei entscheiden: `env()` ohne Token (!2546),
@@ -41,9 +38,9 @@ MUI-Demo und Theme `weich`, Befunde U69–U83 in `docs/ui-durchgang.md`; Komment
 
 **Weiter — Hendrik wählt:**
 
-1. Kleine Korrekturen U17, U22, U10 (Kalender-ARIA) — je eigener PR von master (U8, U9 in !2709/!2708; U11 war mit 5c erledigt).
+1. U10 Kalender-ARIA — eigener PR von master; Entscheidung offen, ob eigene Schicht für die Termine des Monats (U8, U9, U22 gemergt, U17 in !2715, U11 mit 5c erledigt).
 2. U68 Theme-Eingabe prüft Nicht-Farbwerte nicht (Entscheidung); U84 Filter per Rechtsklick zurücksetzen (eigener PR).
-3. U91 anonymer Info-Knopf öffnet „Über“ direkt (niedrige Priorität, nach !2579).
+3. U91 anonymer Info-Knopf öffnet „Über“ direkt (niedrige Priorität; !2579 ist gemergt).
 
 In der Hinterhand, kein Ticket: Datumsfeld zeigt `mm/dd/yyyy` nach Browsersprache (natives `input type=date`).
 
