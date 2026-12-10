@@ -9,13 +9,12 @@ Lagebild: http://localhost:8138/ (liest „## Gesamtplan“)
 ## Jetzt (Stand 10.12.)
 
 **Offen auf unserer Seite** (Abgleich Gitea 10.12.; seit 24.11. gemergt: !2228, !2229, !2458, !2461, !2489, !2394,
-!2419, !2515, !2557, die Handy-Reihe !2546–!2550, !2569, !2588, am 09.12. !2579, !2681, !2708, !2709, !2716):
+!2419, !2515, !2557, die Handy-Reihe !2546–!2550, !2569, !2588, am 09.12. !2579, !2681, !2708, !2709, !2716, am 10.12. !2715):
 
 | PR | Ticket | Basis | Stand |
 |---|---|---|---|
 | !2737 | #30808 Kalender: die Termin-Listen tragen nur Termine (U10) | master | gepusht 10.12., **zuerst mergen**; wartet auf bhu und Jenkins |
 | !2738 | #30810 Kalender: gezogener Termin springt nicht zurück, Klick wählt Termin im Zeitraster, lange Titel brechen um | master | gepusht 10.12., **nach !2737 mergen**: danach master hereinholen (Konflikt in Specimen und Vertrag des Kalenders, lokal schon einmal gelöst), pushen, `jenkins` neu; geprüft in Chrome und Safari, nicht in Firefox (U95) |
-| !2715 | #30781 Rich-Text-Leiste: Menü-Auslöser nennen die gültige Wahl (U17) | master | gepusht 10.12. mit angepasstem MUI-Adaptertest (Build 2313 war UNSTABLE), **wartet auf bhu** und Jenkins |
 | — | #30232 Filter-Popover | — | Draft !2231 geschlossen 24.11., Branch bleibt; Umbau auf Bernhards Filtermodell (!2413), dann neuer PR von master |
 
 **Nach den Merges der Handy-Reihe** in `skalen.md` nachtragen und dabei entscheiden: `env()` ohne Token (!2546),
